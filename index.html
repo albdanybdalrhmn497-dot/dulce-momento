@@ -1,56 +1,438 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#f5ebdd"><title>Dulce Momento</title>
-<style>
-:root{--cream:#f5ebdd;--brown:#55382c;--caramel:#c8956c;--ink:#34251f;--white:#fffdf9}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{display:flex;align-items:center;justify-content:space-between;padding:18px max(5vw,20px);background:#fffaf3;position:sticky;top:0;z-index:2;border-bottom:1px solid #eadbca}
-.brand{font-family:Georgia,serif;font-size:1.55rem;font-weight:bold;color:var(--brown)}
-button{font:inherit;border:0;border-radius:10px;padding:11px 16px;background:var(--brown);color:white;cursor:pointer}
-.lang{background:transparent;color:var(--brown);border:1px solid #cdb9a5}
-.hero{padding:55px 6vw 45px;text-align:center;background:linear-gradient(120deg,#f5ebdd,#ead3bd)}
-.hero h1{font:clamp(2rem,5vw,3.8rem)/1.1 Georgia,serif;color:var(--brown);margin:0 0 12px}.hero p{margin:0 auto 22px;max-width:560px;color:#705749}
-main{max-width:1050px;margin:auto;padding:35px 20px}h2{font:2rem Georgia,serif;color:var(--brown)}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:18px}
-.card{background:var(--white);border:1px solid #eadbca;border-radius:16px;overflow:hidden}
-.photo{height:160px;display:grid;place-items:center;background:linear-gradient(135deg,#e8d0b8,#c8956c);font-size:3.5rem}
-.cardbody{padding:16px}.card h3{margin:0;color:var(--brown)}.price{font-weight:750;font-size:1.2rem;margin:7px 0}.card p{color:#705749;min-height:45px;margin:6px 0 13px}
-.order{margin-top:35px;background:#fffaf3;padding:22px;border-radius:16px;border:1px solid #eadbca}.field{display:grid;gap:6px;margin:12px 0}
-input,select{width:100%;font:inherit;padding:11px;border:1px solid #d8c6b4;border-radius:9px;background:white}
-.cartline{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eee1d4}.note{font-size:.88rem;color:#705749}.total{font-weight:800;font-size:1.2rem;margin:14px 0}
-footer{text-align:center;padding:25px;color:#705749}[dir=rtl] body,[dir=rtl] .cardbody{text-align:right}[dir=rtl] header{flex-direction:row-reverse}
-</style></head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#6b3e2e">
+  <title>Dulce Momento | Cookies, Brownies & More</title>
+  <style>
+    :root {
+      --brown: #6b3e2e;
+      --dark: #38251e;
+      --cream: #fff8ef;
+      --gold: #d7a45b;
+      --white: #fff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: var(--dark);
+      background: var(--cream);
+    }
+    header {
+      background: var(--brown);
+      color: white;
+      text-align: center;
+      padding: 24px 15px 20px;
+    }
+    header h1 {
+      margin: 0;
+      font-family: Georgia, serif;
+      font-size: clamp(2rem, 7vw, 3.2rem);
+    }
+    header p { margin: 9px 0 16px; }
+    .lang-button {
+      border: 1px solid white;
+      color: white;
+      background: transparent;
+      border-radius: 20px;
+      padding: 8px 17px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .intro {
+      text-align: center;
+      padding: 25px 15px 12px;
+    }
+    .intro h2 {
+      color: var(--brown);
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+    }
+    .products {
+      max-width: 1100px;
+      margin: auto;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .product {
+      background: white;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px #57351b18;
+      display: flex;
+      flex-direction: column;
+    }
+    .product img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      background: #ead9c6;
+    }
+    .product-info {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .product h3 {
+      color: var(--brown);
+      margin: 0 0 8px;
+      font-size: 1.15rem;
+    }
+    .price {
+      font-weight: bold;
+      font-size: 1.15rem;
+      margin: 5px 0 13px;
+    }
+    button {
+      font-family: inherit;
+    }
+    .add-button, .order-button {
+      background: var(--brown);
+      color: white;
+      border: 0;
+      border-radius: 9px;
+      padding: 11px 15px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+    .add-button { margin-top: auto; }
+    button:hover { opacity: .88; }
+    .cart-section {
+      max-width: 760px;
+      margin: 25px auto;
+      padding: 22px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px #57351b18;
+    }
+    .cart-section h2 {
+      color: var(--brown);
+      margin-top: 0;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid #eee2d5;
+      padding: 12px 0;
+    }
+    .cart-item-name { flex: 1; }
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .quantity button {
+      border: 0;
+      background: #f0e2d4;
+      color: var(--dark);
+      border-radius: 6px;
+      width: 28px;
+      height: 28px;
+      cursor: pointer;
+      font-size: 17px;
+    }
+    .total {
+      font-size: 1.3rem;
+      font-weight: bold;
+      text-align: end;
+      margin: 20px 0;
+      color: var(--brown);
+    }
+    .order-form {
+      display: grid;
+      gap: 12px;
+    }
+    .order-form label { font-weight: bold; }
+    .order-form input, .order-form textarea, .order-form select {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d9c8b7;
+      border-radius: 8px;
+      font: inherit;
+      background: white;
+    }
+    .order-form textarea { min-height: 75px; resize: vertical; }
+    .order-button {
+      background: #218c55;
+      font-weight: bold;
+      padding: 14px;
+      margin-top: 5px;
+    }
+    .empty {
+      color: #806f62;
+      padding: 12px 0;
+    }
+    footer {
+      text-align: center;
+      background: var(--brown);
+      color: white;
+      padding: 20px;
+      margin-top: 35px;
+    }
+    [dir="rtl"] { text-align: right; }
+    [dir="rtl"] .total { text-align: left; }
+    [dir="rtl"] .cart-item { flex-direction: row-reverse; }
+    @media (max-width: 480px) {
+      .cart-section { margin: 20px 12px; padding: 17px; }
+      .products { padding: 12px; gap: 15px; }
+    }
+  </style>
+</head>
 <body>
-<header><div class="brand">Dulce Momento</div><button class="lang" id="langBtn" type="button">العربية</button></header>
-<section class="hero"><h1 id="heroTitle">Un capricho dulce cada día.</h1><p id="heroSub">Cookies y brownies preparados con cariño. Elige tu caja y haz tu pedido.</p><a href="#productos"><button id="heroBtn">Ver productos</button></a></section>
-<main><h2 id="productsTitle">Nuestros productos</h2>
-<section class="products" id="productos">
-<article class="card"><div class="photo">🍪</div><div class="cardbody"><h3>Cookie Box · 6</h3><div class="price">7 €</div><p data-es="6 cookies con chocolate." data-ar="علبة من 6 قطع كوكيز بالشوكولاتة.">6 cookies con chocolate.</p><button onclick="add('Cookie Box · 6',7)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div></article>
-<article class="card"><div class="photo">🍫</div><div class="cardbody"><h3>Brownie Box · 4</h3><div class="price">8 €</div><p data-es="4 brownies de chocolate." data-ar="علبة من 4 قطع براونيز بالشوكولاتة.">4 brownies de chocolate.</p><button onclick="add('Brownie Box · 4',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div></article>
-<article class="card"><div class="photo">🍪</div><div class="cardbody"><h3>Cookie Box · 12</h3><div class="price">12 €</div><p data-es="12 cookies para compartir." data-ar="12 قطعة كوكيز للمشاركة.">12 cookies para compartir.</p><button onclick="add('Cookie Box · 12',12)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div></article>
-<article class="card"><div class="photo">🍪🍫</div><div class="cardbody"><h3>Mixed Box · 8</h3><div class="price">11 €</div><p data-es="Una selección de cookies y brownies." data-ar="تشكيلة من الكوكيز والبراونيز.">Una selección de cookies y brownies.</p><button onclick="add('Mixed Box · 8',11)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div></article>
-</section>
-<section class="order"><h2 id="orderTitle">Tu pedido</h2><div id="cart"></div><div class="total" id="total">Total: 0 €</div>
-<div class="field"><label id="nameLabel" for="customer">Nombre</label><input id="customer" autocomplete="name" placeholder="Tu nombre"></div>
-<div class="field"><label id="methodLabel" for="method">Entrega o recogida</label><select id="method"><option value="Entrega a domicilio">Entrega a domicilio</option><option value="Recogida personal">Recogida personal</option></select></div>
-<div class="field"><label id="addressLabel" for="address">Dirección / detalles</label><input id="address" placeholder="Dirección o detalles para recogida"></div>
-<div class="field"><label id="dateLabel" for="date">Fecha preferida</label><input id="date" type="date"></div>
-<p class="note" id="legal">Se abrirá WhatsApp con el resumen para que revises y envíes el pedido. No se procesa ningún pago.</p>
-<button id="send" onclick="sendOrder()">Enviar pedido por WhatsApp</button></section>
-</main><footer>© <span id="year"></span> Dulce Momento · Madrid</footer>
-<script>
-const WHATSAPP_NUMBER = "34743011523"; // Spain country code +34 added to the 9-digit number provided
-let cart=[],lang="es";
-const copy={
-es:{hero:"Un capricho dulce cada día.",sub:"Cookies y brownies preparados con cariño. Elige tu caja y haz tu pedido.",heroBtn:"Ver productos",products:"Nuestros productos",order:"Tu pedido",empty:"Todavía no has añadido productos.",total:"Total",name:"Nombre",method:"Entrega o recogida",delivery:"Entrega a domicilio",pickup:"Recogida personal",address:"Dirección / detalles",date:"Fecha preferida",legal:"Se abrirá WhatsApp con el resumen para que revises y envíes el pedido. No se procesa ningún pago.",send:"Enviar pedido por WhatsApp",remove:"Quitar",placeholderName:"Tu nombre",placeholderAddress:"Dirección o detalles para recogida",emptyName:"Escribe tu nombre.",emptyCart:"Añade al menos un producto."},
-ar:{hero:"لحظة حلوة لكل يوم.",sub:"كوكيز وبراونيز محضّرة بكل حب. اختر علبتك وأرسل طلبك.",heroBtn:"شاهد المنتجات",products:"منتجاتنا",order:"طلبك",empty:"لم تضف أي منتجات بعد.",total:"الإجمالي",name:"الاسم",method:"التوصيل أو الاستلام",delivery:"التوصيل إلى المنزل",pickup:"الاستلام الشخصي",address:"العنوان / التفاصيل",date:"التاريخ المفضل",legal:"سيُفتح واتساب مع ملخص الطلب لتراجعه وترسله. لا تتم معالجة أي مدفوعات.",send:"إرسال الطلب عبر واتساب",remove:"حذف",placeholderName:"اسمك",placeholderAddress:"العنوان أو تفاصيل الاستلام",emptyName:"يرجى كتابة الاسم.",emptyCart:"أضف منتجاً واحداً على الأقل."}
-};
-function add(name,price){cart.push({name,price});render()}function removeItem(i){cart.splice(i,1);render()}
-function render(){const c=document.getElementById("cart");c.innerHTML="";if(!cart.length)c.innerHTML='<p class="note">'+copy[lang].empty+'</p>';cart.forEach((x,i)=>{let d=document.createElement("div");d.className="cartline";let a=document.createElement("span");a.textContent=x.name;let b=document.createElement("span");b.textContent=x.price+" € ";let r=document.createElement("button");r.className="lang";r.textContent=copy[lang].remove;r.onclick=()=>removeItem(i);b.appendChild(r);d.append(a,b);c.appendChild(d)});document.getElementById("total").textContent=copy[lang].total+": "+cart.reduce((s,x)=>s+x.price,0)+" €"}
-function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";let t=copy[l];for(let [id,v] of Object.entries({heroTitle:t.hero,heroSub:t.sub,heroBtn:t.heroBtn,productsTitle:t.products,orderTitle:t.order,nameLabel:t.name,methodLabel:t.method,addressLabel:t.address,dateLabel:t.date,legal:t.legal,send:t.send}))document.getElementById(id).textContent=v;document.getElementById("customer").placeholder=t.placeholderName;document.getElementById("address").placeholder=t.placeholderAddress;let m=document.getElementById("method");m.options[0].text=t.delivery;m.options[1].text=t.pickup;document.querySelectorAll("[data-es]").forEach(e=>e.textContent=e.getAttribute("data-"+l));document.getElementById("langBtn").textContent=l==="es"?"العربية":"Español";render()}
-document.getElementById("langBtn").onclick=()=>setLang(lang==="es"?"ar":"es");
-function sendOrder(){let t=copy[lang],name=document.getElementById("customer").value.trim();if(!cart.length){alert(t.emptyCart);return}if(!name){alert(t.emptyName);return}let lines=cart.map(x=>"- "+x.name+": "+x.price+" €").join("\n");let msg="Dulce Momento - Pedido\n"+t.name+": "+name+"\n"+lines+"\n"+t.total+": "+cart.reduce((s,x)=>s+x.price,0)+" €\n"+t.method+": "+document.getElementById("method").value+"\n"+t.address+": "+document.getElementById("address").value+"\n"+t.date+": "+document.getElementById("date").value;window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
-document.getElementById("year").textContent=new Date().getFullYear();render();
-</script></body></html>
+  <header>
+    <h1>Dulce Momento</h1>
+    <p data-es="Un momento delicioso en cada bocado ❤️"
+       data-ar="لحظة لذيذة في كل قضمة ❤️">Un momento delicioso en cada bocado ❤️</p>
+    <button class="lang-button" onclick="toggleLanguage()">العربية / Español</button>
+  </header>
+
+  <section class="intro">
+    <h2 data-es="Nuestros productos" data-ar="منتجاتنا">Nuestros productos</h2>
+    <p data-es="Preparados con cariño para ti"
+       data-ar="نحضّرها بكل حب من أجلك">Preparados con cariño para ti</p>
+  </section>
+
+  <main class="products" id="products"></main>
+
+  <section class="cart-section" id="pedido">
+    <h2 data-es="🛒 Tu carrito" data-ar="🛒 سلة مشترياتك">🛒 Tu carrito</h2>
+    <div id="cart-items" aria-live="polite"></div>
+    <div class="total">
+      <span data-es="Total:" data-ar="المجموع:">Total:</span>
+      <span id="total">0.00 €</span>
+    </div>
+
+    <h2 data-es="📦 Datos del pedido" data-ar="📦 معلومات الطلب">📦 Datos del pedido</h2>
+    <form class="order-form" onsubmit="sendOrder(event)">
+      <label for="customer" data-es="Tu nombre" data-ar="اسمك">Tu nombre</label>
+      <input id="customer" required
+        data-es-placeholder="Escribe tu nombre"
+        data-ar-placeholder="اكتب اسمك"
+        placeholder="Escribe tu nombre">
+
+      <label for="phone" data-es="Tu teléfono" data-ar="رقم هاتفك">Tu teléfono</label>
+      <input id="phone" type="tel" required
+        data-es-placeholder="Tu número de teléfono"
+        data-ar-placeholder="رقم هاتفك"
+        placeholder="Tu número de teléfono">
+
+      <label data-es="¿Cómo quieres recibir tu pedido?"
+             data-ar="كيف تريد استلام طلبك؟">¿Cómo quieres recibir tu pedido?</label>
+      <select id="delivery" onchange="updateAddress()">
+        <option value="delivery" data-es="Entrega a domicilio" data-ar="التوصيل إلى المنزل">Entrega a domicilio</option>
+        <option value="pickup" data-es="Recogida en casa" data-ar="الاستلام من المنزل">Recogida en casa</option>
+      </select>
+
+      <div id="address-field">
+        <label for="address" data-es="Dirección de entrega" data-ar="عنوان التوصيل">Dirección de entrega</label>
+        <input id="address"
+          data-es-placeholder="Escribe tu dirección"
+          data-ar-placeholder="اكتب عنوانك"
+          placeholder="Escribe tu dirección">
+      </div>
+
+      <label for="notes" data-es="Notas adicionales (opcional)" data-ar="ملاحظات إضافية (اختياري)">Notas adicionales (opcional)</label>
+      <textarea id="notes"
+        data-es-placeholder="¿Alguna indicación para tu pedido?"
+        data-ar-placeholder="هل لديك أي ملاحظات حول الطلب؟"
+        placeholder="¿Alguna indicación para tu pedido?"></textarea>
+
+      <button class="order-button" type="submit"
+        data-es="Enviar pedido por WhatsApp"
+        data-ar="إرسال الطلب عبر واتساب">Enviar pedido por WhatsApp</button>
+    </form>
+  </section>
+
+  <footer>
+    <p>Dulce Momento ❤️</p>
+    <span>© <span id="year"></span></span>
+  </footer>
+
+  <script>
+    const whatsappNumber = "34743011523";
+
+    const products = [
+      {
+        id: "cookie",
+        es: "Cookie Box · 6",
+        ar: "علبة كوكيز · 6",
+        price: 7,
+        image: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?w=700&auto=format&fit=crop"
+      },
+      {
+        id: "brownie",
+        es: "Brownie Box · 4",
+        ar: "علبة براونيز · 4",
+        price: 8,
+        image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=700&auto=format&fit=crop"
+      },
+      {
+        id: "kunafa",
+        es: "Kunafa",
+        ar: "كنافة",
+        price: 7.5,
+        image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=700&auto=format&fit=crop"
+      },
+      {
+        id: "baklava-piece",
+        es: "Baklava turca · unidad",
+        ar: "بقلاوة تركية · قطعة",
+        price: 2,
+        image: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=700&auto=format&fit=crop"
+      },
+      {
+        id: "baklava-box",
+        es: "Caja de baklava",
+        ar: "علبة بقلاوة",
+        price: 8,
+        image: "https://images.unsplash.com/photo-1548943487-a2e4e43b4853?w=700&auto=format&fit=crop"
+      },
+      {
+        id: "pizza",
+        es: "Pizza",
+        ar: "بيتزا",
+        price: 12,
+        image: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=700&auto=format&fit=crop"
+      },
+      {
+        id: "pide",
+        es: "Pide turco",
+        ar: "بيده تركية",
+        price: 9,
+        image: "https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?w=700&auto=format&fit=crop"
+      }
+    ];
+
+    let language = "es";
+    const cart = {};
+
+    function productName(product) {
+      return language === "ar" ? product.ar : product.es;
+    }
+
+    function renderProducts() {
+      const container = document.getElementById("products");
+      container.innerHTML = products.map(product => `
+        <article class="product">
+          <img src="${product.image}" alt="${productName(product)}" loading="lazy"
+               onerror="this.style.display='none'">
+          <div class="product-info">
+            <h3>${productName(product)}</h3>
+            <p class="price">${product.price.toFixed(2)} €</p>
+            <button class="add-button" onclick="addToCart('${product.id}')">
+              ${language === "ar" ? "أضف إلى السلة" : "Añadir al carrito"}
+            </button>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id) {
+      cart[id] = (cart[id] || 0) + 1;
+      renderCart();
+    }
+
+    function changeQuantity(id, amount) {
+      cart[id] = (cart[id] || 0) + amount;
+      if (cart[id] <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById("cart-items");
+      const items = products.filter(product => cart[product.id]);
+
+      if (items.length === 0) {
+        container.innerHTML = `<p class="empty">${
+          language === "ar" ? "السلة فارغة حالياً." : "Tu carrito está vacío."
+        }</p>`;
+      } else {
+        container.innerHTML = items.map(product => `
+          <div class="cart-item">
+            <span class="cart-item-name">${productName(product)}</span>
+            <div class="quantity">
+              <button type="button" onclick="changeQuantity('${product.id}', -1)">−</button>
+              <span>${cart[product.id]}</span>
+              <button type="button" onclick="changeQuantity('${product.id}', 1)">+</button>
+            </div>
+            <strong>${(product.price * cart[product.id]).toFixed(2)} €</strong>
+          </div>
+        `).join("");
+      }
+
+      const total = products.reduce(
+        (sum, product) => sum + product.price * (cart[product.id] || 0), 0
+      );
+      document.getElementById("total").textContent = total.toFixed(2) + " €";
+    }
+
+    function toggleLanguage() {
+      language = language === "es" ? "ar" : "es";
+      document.documentElement.lang = language;
+      document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+      document.querySelectorAll("[data-es]").forEach(element => {
+        element.textContent = element.getAttribute("data-" + language);
+      });
+
+      document.querySelectorAll("[data-es-placeholder]").forEach(element => {
+        element.placeholder = element.getAttribute("data-" + language + "-placeholder");
+      });
+
+      renderProducts();
+      renderCart();
+    }
+
+    function updateAddress() {
+      const isDelivery = document.getElementById("delivery").value === "delivery";
+      document.getElementById("address-field").style.display = isDelivery ? "grid" : "none";
+      document.getElementById("address").required = isDelivery;
+    }
+
+    function sendOrder(event) {
+      event.preventDefault();
+
+      const items = products.filter(product => cart[product.id]);
+      if (items.length === 0) {
+        alert(language === "ar" ? "أضف منتجاً إلى السلة أولاً." : "Añade primero un producto al carrito.");
+        return;
+      }
+
+      const name = document.getElementById("customer").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const delivery = document.getElementById("delivery").value;
+      const address = document.getElementById("address").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+
+      const total = items.reduce(
+        (sum, product) => sum + product.price * cart[product.id], 0
+      );
+
+      const lines = items.map(product =>
+        `• ${productName(product)} x ${cart[product.id]} = ${(product.price * cart[product.id]).toFixed(2)} €`
+      );
+
+      const message = language === "ar"
+        ? `مرحباً Dulce Momento ❤️ أريد تقديم هذا الطلب:\n\n${lines.join("\n")}\n\nالمجموع: ${total.toFixed(2)} €\nالاسم: ${name}\nالهاتف: ${phone}\nطريقة الاستلام: ${delivery === "delivery" ? "التوصيل إلى المنزل" : "الاستلام من المنزل"}\n${delivery === "delivery" ? "العنوان: " + address : ""}\nملاحظات: ${notes || "لا توجد"}`
+        : `¡Hola Dulce Momento! ❤️ Quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${total.toFixed(2)} €\nNombre: ${name}\nTeléfono: ${phone}\nEntrega: ${delivery === "delivery" ? "A domicilio" : "Recogida en casa"}\n${delivery === "delivery" ? "Dirección: " + address : ""}\nNotas: ${notes || "Ninguna"}`;
+
+      const url = "https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message);
+      window.open(url, "_blank");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    renderCart();
+    updateAddress();
+  </script>
+</body>
+</html>
