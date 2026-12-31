@@ -6,306 +6,146 @@
 <title>Dulce Momento</title>
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#fff9f5;
-  color:#49332e;
-}
-header{
-  background:#6b393b;
-  color:white;
-  text-align:center;
-  padding:28px 15px;
-}
-header h1{
-  font-family:Georgia,serif;
-  font-size:36px;
-  margin:5px;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#fff9f5;color:#49332e}
+header{background:#6b393b;color:white;text-align:center;padding:28px 15px}
+header h1{font-family:Georgia,serif;font-size:36px;margin:5px}
 header p{margin:8px 0}
-.lang{
-  background:#f4d9ce;
-  color:#573536;
-  border:0;
-  border-radius:20px;
-  padding:10px 18px;
-  cursor:pointer;
-  font-weight:bold;
-}
-.hero{
-  text-align:center;
-  padding:35px 15px;
-  background:#f8e5dc;
-}
-.hero h2{
-  font-family:Georgia,serif;
-  font-size:27px;
-  margin:5px;
-}
+.lang{background:#f4d9ce;color:#573536;border:0;border-radius:20px;padding:10px 18px;cursor:pointer;font-weight:bold}
+.hero{text-align:center;padding:35px 15px;background:#f8e5dc}
+.hero h2{font-family:Georgia,serif;font-size:27px;margin:5px}
 .hero p{line-height:1.7}
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:25px 15px;
-}
-.section-title{
-  text-align:center;
-  font-family:Georgia,serif;
-  font-size:27px;
-  color:#713e40;
-  margin:20px 0 25px;
-}
-.products{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:20px;
-}
-.card{
-  background:white;
-  border-radius:16px;
-  overflow:hidden;
-  box-shadow:0 4px 15px #70443b18;
-  border:1px solid #f1dfd7;
-}
-.photo{
-  width:100%;
-  height:210px;
-  object-fit:cover;
-  display:block;
-  background:#f4e8e1;
-}
+main{max-width:1100px;margin:auto;padding:25px 15px}
+.section-title{text-align:center;font-family:Georgia,serif;font-size:27px;color:#713e40;margin:20px 0 25px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #70443b18;border:1px solid #f1dfd7}
+.photo{width:100%;height:210px;object-fit:cover;display:block;background:#f4e8e1}
 .cardbody{padding:16px}
-.card h3{
-  color:#683b3b;
-  margin:0 0 10px;
-}
-.price{
-  font-size:19px;
-  font-weight:bold;
-  color:#a45c49;
-}
-.card p{
-  color:#765f58;
-  line-height:1.5;
-  min-height:40px;
-}
+.card h3{color:#683b3b;margin:0 0 10px}
+.price{font-size:19px;font-weight:bold;color:#a45c49}
+.card p{color:#765f58;line-height:1.5;min-height:40px}
 button{font-family:inherit}
-.add{
-  width:100%;
-  border:0;
-  background:#8a4c4b;
-  color:white;
-  padding:12px;
-  border-radius:9px;
-  cursor:pointer;
-  font-size:15px;
-}
+.add{width:100%;border:0;background:#8a4c4b;color:white;padding:12px;border-radius:9px;cursor:pointer;font-size:15px}
 .add:hover{background:#693638}
-.cart{
-  margin:35px 0;
-  background:white;
-  padding:22px;
-  border-radius:15px;
-  box-shadow:0 4px 15px #70443b18;
-}
+.cart{margin:35px 0;background:white;padding:22px;border-radius:15px;box-shadow:0 4px 15px #70443b18}
 .cart h2{color:#713e40}
-.cart-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  padding:12px 0;
-  border-bottom:1px solid #eee;
-}
-.cart-item button{
-  background:#f1ddd5;
-  border:0;
-  border-radius:6px;
-  padding:6px 10px;
-  cursor:pointer;
-}
-.total{
-  text-align:right;
-  font-size:21px;
-  font-weight:bold;
-  margin:20px 0;
-}
-.order{
-  width:100%;
-  background:#238b52;
-  color:white;
-  padding:15px;
-  border:0;
-  border-radius:9px;
-  font-size:17px;
-  cursor:pointer;
-}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
+.cart-item button{background:#f1ddd5;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
+.total{text-align:right;font-size:21px;font-weight:bold;margin:20px 0}
+.order{width:100%;background:#238b52;color:white;padding:15px;border:0;border-radius:9px;font-size:17px;cursor:pointer}
 .order:disabled{opacity:.5;cursor:not-allowed}
-footer{
-  background:#6b393b;
-  color:white;
-  text-align:center;
-  padding:25px 10px;
-  line-height:1.8;
-}
+footer{background:#6b393b;color:white;text-align:center;padding:25px 10px;line-height:1.8}
 .empty{color:#947d75}
 [dir="rtl"] .total{text-align:left}
 [dir="rtl"] .cart-item{flex-direction:row-reverse}
 @media(max-width:500px){
-  header h1{font-size:30px}
-  .products{grid-template-columns:1fr 1fr;gap:12px}
-  .photo{height:145px}
-  .cardbody{padding:11px}
-  .card h3{font-size:15px}
-  .card p{font-size:13px}
+header h1{font-size:30px}
+.products{grid-template-columns:1fr 1fr;gap:12px}
+.photo{height:145px}
+.cardbody{padding:11px}
+.card h3{font-size:15px}
+.card p{font-size:13px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>Dulce Momento</h1>
-  <p data-es="Un momento dulce para cada ocasión"
-     data-ar="لحظة حلوة لكل مناسبة">
-     Un momento dulce para cada ocasión
-  </p>
-  <button class="lang" onclick="changeLanguage()" id="langBtn">
-    العربية
-  </button>
+<h1>Dulce Momento</h1>
+<p data-es="Un momento dulce para cada ocasión" data-ar="لحظة حلوة لكل مناسبة">Un momento dulce para cada ocasión</p>
+<button class="lang" onclick="changeLanguage()" id="langBtn">العربية</button>
 </header>
 
 <section class="hero">
-  <h2 data-es="Bienvenidos a Dulce Momento"
-      data-ar="أهلاً بكم في Dulce Momento">
-      Bienvenidos a Dulce Momento
-  </h2>
-  <p data-es="Deliciosos dulces y sabores preparados con cariño."
-     data-ar="حلويات ونكهات لذيذة محضرة بكل حب.">
-     Deliciosos dulces y sabores preparados con cariño.
-  </p>
+<h2 data-es="Bienvenidos a Dulce Momento" data-ar="أهلاً بكم في Dulce Momento">Bienvenidos a Dulce Momento</h2>
+<p data-es="Deliciosos dulces y sabores preparados con cariño." data-ar="حلويات ونكهات لذيذة محضرة بكل حب.">Deliciosos dulces y sabores preparados con cariño.</p>
 </section>
 
 <main>
-  <h2 class="section-title"
-      data-es="Nuestros productos"
-      data-ar="منتجاتنا">
-      Nuestros productos
-  </h2>
+<h2 class="section-title" data-es="Nuestros productos" data-ar="منتجاتنا">Nuestros productos</h2>
 
-  <section class="products">
+<section class="products">
 
-    <article class="card">
-      <img class="photo" src="assets/cookie.jpg" alt="Cookie Box">
-      <div class="cardbody">
-        <h3>Cookie Box · 6</h3>
-        <div class="price">7.00 €</div>
-        <p data-es="6 cookies con chocolate."
-           data-ar="علبة من 6 قطع كوكيز بالشوكولاتة.">6 cookies con chocolate.</p>
-        <button class="add" onclick="add('Cookie Box · 6',7)"
-          data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-      </div>
-    </article>
+<article class="card">
+<img class="photo" src="cookie.jpg" alt="Cookie Box">
+<div class="cardbody">
+<h3>Cookie Box · 6</h3>
+<div class="price">7.00 €</div>
+<p data-es="6 cookies con chocolate." data-ar="علبة من 6 قطع كوكيز بالشوكولاتة.">6 cookies con chocolate.</p>
+<button class="add" onclick="add('Cookie Box · 6',7)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
+</div></article>
 
-    <article class="card">
-      <img class="photo" src="assets/brownie.jpg" alt="Brownie Box">
-      <div class="cardbody">
-        <h3>Brownie Box · 4</h3>
-        <div class="price">8.00 €</div>
-        <p data-es="4 brownies de chocolate."
-           data-ar="علبة من 4 قطع براونيز بالشوكولاتة.">4 brownies de chocolate.</p>
-        <button class="add" onclick="add('Brownie Box · 4',8)"
-          data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-      </div>
-    </article>
+<article class="card">
+<img class="photo" src="brownie.jpg" alt="Brownie Box">
+<div class="cardbody">
+<h3>Brownie Box · 4</h3>
+<div class="price">8.00 €</div>
+<p data-es="4 brownies de chocolate." data-ar="علبة من 4 قطع براونيز بالشوكولاتة.">4 brownies de chocolate.</p>
+<button class="add" onclick="add('Brownie Box · 4',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
+</div></article>
 
-    <article class="card">
-      <img class="photo" src="assets/kunafa.jpg" alt="Kunafa">
-      <div class="cardbody">
-        <h3>Kunafa</h3>
-        <div class="price">7.50 €</div>
-        <p data-es="Deliciosa kunafa."
-           data-ar="كنافة لذيذة.">Deliciosa kunafa.</p>
-        <button class="add" onclick="add('Kunafa',7.5)"
-          data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-      </div>
-    </article>
+<article class="card">
+<img class="photo" src="kunafa.jpg" alt="Kunafa">
+<div class="cardbody">
+<h3>Kunafa</h3>
+<div class="price">7.50 €</div>
+<p data-es="Deliciosa kunafa." data-ar="كنافة لذيذة.">Deliciosa kunafa.</p>
+<button class="add" onclick="add('Kunafa',7.5)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
+</div></article>
 
-    <article class="card">
-      <img class="photo" src="assets/baklava-piece.jpg" alt="Turkish Baklava">
-      <div class="cardbody">
-        <h3>Turkish Baklava · 1</h3>
-        <div class="price">2.00 €</div>
-        <p data-es="Una pieza de baklava turca."
-           data-ar="قطعة واحدة من البقلاوة التركية.">Una pieza de baklava turca.</p>
-        <button class="add" onclick="add('Turkish Baklava · 1',2)"
-          data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-      </div>
-    </article>
+<article class="card">
+<img class="photo" src="baklava-piece.jpg" alt="Turkish Baklava">
+<div class="cardbody">
+<h3>Turkish Baklava · 1</h3>
+<div class="price">2.00 €</div>
+<p data-es="Una pieza de baklava turca." data-ar="قطعة واحدة من البقلاوة التركية.">Una pieza de baklava turca.</p>
+<button class="add" onclick="add('Turkish Baklava · 1',2)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
+</div></article>
 
-    <article class="card">
-      <img class="photo" src="assets/baklava-box.jpg" alt="Turkish Baklava Box">
-      <div class="cardbody">
-        <h3>Turkish Baklava Box</h3>
-        <div class="price">8.00 €</div>
-        <p data-es="Caja de baklava turca."
-           data-ar="علبة بقلاوة تركية.">Caja de baklava turca.</p>
-        <button class="add" onclick="add('Turkish Baklava Box',8)"
-          data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-      </div>
-    </article>
+<article class="card">
+<img class="photo" src="baklava-box.jpg" alt="Turkish Baklava Box">
+<div class="cardbody">
+<h3>Turkish Baklava Box</h3>
+<div class="price">8.00 €</div>
+<p data-es="Caja de baklava turca." data-ar="علبة بقلاوة تركية.">Caja de baklava turca.</p>
+<button class="add" onclick="add('Turkish Baklava Box',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
+</div></article>
 
-    <article class="card">
-      <img class="photo" src="assets/pizza.jpg" alt="Pizza">
-      <div class="cardbody">
-        <h3>Pizza</h3>
-        <div class="price">12.00 €</div>
-        <p data-es="Pizza recién preparada."
-           data-ar="بيتزا محضرة طازجة.">Pizza recién preparada.</p>
-        <button class="add" onclick="add('Pizza',12)"
-          data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-      </div>
-    </article>
+<article class="card">
+<img class="photo" src="pizza.jpg" alt="Pizza">
+<div class="cardbody">
+<h3>Pizza</h3>
+<div class="price">12.00 €</div>
+<p data-es="Pizza recién preparada." data-ar="بيتزا محضرة طازجة.">Pizza recién preparada.</p>
+<button class="add" onclick="add('Pizza',12)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
+</div></article>
 
-    <article class="card">
-      <img class="photo" src="assets/pide.jpg" alt="Turkish Pide">
-      <div class="cardbody">
-        <h3>Turkish Pide</h3>
-        <div class="price">9.00 €</div>
-        <p data-es="Pide turco tradicional."
-           data-ar="بيده تركية تقليدية.">Pide turco tradicional.</p>
-        <button class="add" onclick="add('Turkish Pide',9)"
-          data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-      </div>
-    </article>
+<article class="card">
+<img class="photo" src="pide.jpg" alt="Turkish Pide">
+<div class="cardbody">
+<h3>Turkish Pide</h3>
+<div class="price">9.00 €</div>
+<p data-es="Pide turco tradicional." data-ar="بيده تركية تقليدية.">Pide turco tradicional.</p>
+<button class="add" onclick="add('Turkish Pide',9)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
+</div></article>
 
-  </section>
+</section>
 
-  <section class="cart">
-    <h2 data-es="🛒 Tu carrito" data-ar="🛒 سلة مشترياتك">🛒 Tu carrito</h2>
-    <div id="cartItems">
-      <p class="empty" data-es="Tu carrito está vacío."
-         data-ar="السلة فارغة.">Tu carrito está vacío.</p>
-    </div>
-    <div class="total">
-      <span data-es="Total:" data-ar="المجموع:">Total:</span>
-      <span id="total">0.00 €</span>
-    </div>
-    <button class="order" id="orderBtn" onclick="sendOrder()" disabled
-      data-es="Realizar pedido por WhatsApp"
-      data-ar="إرسال الطلب عبر واتساب">
-      Realizar pedido por WhatsApp
-    </button>
-  </section>
+<section class="cart">
+<h2 data-es="🛒 Tu carrito" data-ar="🛒 سلة مشترياتك">🛒 Tu carrito</h2>
+<div id="cartItems">
+<p class="empty" data-es="Tu carrito está vacío." data-ar="السلة فارغة.">Tu carrito está vacío.</p>
+</div>
+<div class="total">
+<span data-es="Total:" data-ar="المجموع:">Total:</span>
+<span id="total">0.00 €</span>
+</div>
+<button class="order" id="orderBtn" onclick="sendOrder()" disabled data-es="Realizar pedido por WhatsApp" data-ar="إرسال الطلب عبر واتساب">Realizar pedido por WhatsApp</button>
+</section>
 </main>
 
 <footer>
-  <strong>Dulce Momento</strong>
-  <div data-es="Gracias por elegirnos ❤️"
-       data-ar="شكراً لاختياركم لنا ❤️">
-       Gracias por elegirnos ❤️
-  </div>
+<strong>Dulce Momento</strong>
+<div data-es="Gracias por elegirnos ❤️" data-ar="شكراً لاختياركم لنا ❤️">Gracias por elegirnos ❤️</div>
 </footer>
 
 <script>
@@ -314,111 +154,104 @@ let cart = [];
 let language = "es";
 
 function add(name, price) {
-  const item = cart.find(p => p.name === name);
-  if (item) {
-    item.quantity++;
-  } else {
-    cart.push({name, price, quantity:1});
-  }
-  renderCart();
+const item = cart.find(p => p.name === name);
+if (item) item.quantity++;
+else cart.push({name, price, quantity:1});
+renderCart();
 }
 
 function changeQuantity(index, amount) {
-  cart[index].quantity += amount;
-  if (cart[index].quantity <= 0) {
-    cart.splice(index, 1);
-  }
-  renderCart();
+cart[index].quantity += amount;
+if (cart[index].quantity <= 0) cart.splice(index, 1);
+renderCart();
 }
 
 function renderCart() {
-  const container = document.getElementById("cartItems");
-  const totalElement = document.getElementById("total");
-  const orderBtn = document.getElementById("orderBtn");
+const container = document.getElementById("cartItems");
+const totalElement = document.getElementById("total");
+const orderBtn = document.getElementById("orderBtn");
 
-  if (cart.length === 0) {
-    container.innerHTML = language === "es"
-      ? '<p class="empty">Tu carrito está vacío.</p>'
-      : '<p class="empty">السلة فارغة.</p>';
-    totalElement.textContent = "0.00 €";
-    orderBtn.disabled = true;
-    return;
-  }
+if (cart.length === 0) {
+container.innerHTML = language === "es"
+? '<p class="empty">Tu carrito está vacío.</p>'
+: '<p class="empty">السلة فارغة.</p>';
+totalElement.textContent = "0.00 €";
+orderBtn.disabled = true;
+return;
+}
 
-  let total = 0;
-  container.innerHTML = "";
+let total = 0;
+container.innerHTML = "";
 
-  cart.forEach((item, index) => {
-    total += item.price * item.quantity;
-    const row = document.createElement("div");
-    row.className = "cart-item";
+cart.forEach((item, index) => {
+total += item.price * item.quantity;
+const row = document.createElement("div");
+row.className = "cart-item";
 
-    const name = document.createElement("span");
-    name.textContent = item.name + " × " + item.quantity;
+const name = document.createElement("span");
+name.textContent = item.name + " × " + item.quantity;
 
-    const price = document.createElement("strong");
-    price.textContent = (item.price * item.quantity).toFixed(2) + " €";
+const price = document.createElement("strong");
+price.textContent = (item.price * item.quantity).toFixed(2) + " €";
 
-    const controls = document.createElement("div");
+const controls = document.createElement("div");
+const minus = document.createElement("button");
+minus.textContent = "−";
+minus.onclick = () => changeQuantity(index, -1);
 
-    const minus = document.createElement("button");
-    minus.textContent = "−";
-    minus.onclick = () => changeQuantity(index, -1);
+const plus = document.createElement("button");
+plus.textContent = "+";
+plus.onclick = () => changeQuantity(index, 1);
 
-    const plus = document.createElement("button");
-    plus.textContent = "+";
-    plus.onclick = () => changeQuantity(index, 1);
+controls.append(minus, plus);
+row.append(name, price, controls);
+container.appendChild(row);
+});
 
-    controls.append(minus, plus);
-    row.append(name, price, controls);
-    container.appendChild(row);
-  });
-
-  totalElement.textContent = total.toFixed(2) + " €";
-  orderBtn.disabled = false;
+totalElement.textContent = total.toFixed(2) + " €";
+orderBtn.disabled = false;
 }
 
 function changeLanguage() {
-  language = language === "es" ? "ar" : "es";
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+language = language === "es" ? "ar" : "es";
+document.documentElement.lang = language;
+document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 
-  document.querySelectorAll("[data-es]").forEach(element => {
-    element.textContent = element.dataset[language];
-  });
+document.querySelectorAll("[data-es]").forEach(element => {
+element.textContent = element.dataset[language];
+});
 
-  document.getElementById("langBtn").textContent =
-    language === "es" ? "العربية" : "Español";
+document.getElementById("langBtn").textContent =
+language === "es" ? "العربية" : "Español";
 
-  renderCart();
+renderCart();
 }
 
 function sendOrder() {
-  if (cart.length === 0) return;
+if (cart.length === 0) return;
 
-  let total = 0;
-  let message = language === "es"
-    ? "Hola, quiero realizar este pedido:\n\n"
-    : "مرحباً، أريد طلب المنتجات التالية:\n\n";
+let total = 0;
+let message = language === "es"
+? "Hola, quiero realizar este pedido:\n\n"
+: "مرحباً، أريد طلب المنتجات التالية:\n\n";
 
-  cart.forEach(item => {
-    const subtotal = item.price * item.quantity;
-    total += subtotal;
-    message += item.name + " × " + item.quantity +
-      " = " + subtotal.toFixed(2) + " €\n";
-  });
+cart.forEach(item => {
+const subtotal = item.price * item.quantity;
+total += subtotal;
+message += item.name + " × " + item.quantity +
+" = " + subtotal.toFixed(2) + " €\n";
+});
 
-  message += "\n" +
-    (language === "es" ? "Total: " : "المجموع: ") +
-    total.toFixed(2) + " €";
+message += "\n" +
+(language === "es" ? "Total: " : "المجموع: ") +
+total.toFixed(2) + " €";
 
-  window.open(
-    "https://wa.me/" + whatsappNumber +
-    "?text=" + encodeURIComponent(message),
-    "_blank"
-  );
+window.open(
+"https://wa.me/" + whatsappNumber +
+"?text=" + encodeURIComponent(message),
+"_blank"
+);
 }
 </script>
-
 </body>
 </html>
