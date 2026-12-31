@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dulce Momento</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#fff9f5;color:#49332e}
@@ -15,10 +16,10 @@ header p{margin:8px 0}
 .hero h2{font-family:Georgia,serif;font-size:27px;margin:5px}
 .hero p{line-height:1.7}
 main{max-width:1100px;margin:auto;padding:25px 15px}
-.section-title{text-align:center;font-family:Georgia,serif;font-size:27px;color:#713e40;margin:20px 0 25px}
+.section-title{text-align:center;font-family:Georgia,serif;font-size:27px;color:#713e40;margin:25px 0}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #70443b18;border:1px solid #f1dfd7}
-.photo{width:100%;height:210px;object-fit:cover;display:block;background:#f4e8e1}
+.photo{width:100%;height:210px;object-fit:cover;display:block;background:#f4e8e1;cursor:zoom-in}
 .cardbody{padding:16px}
 .card h3{color:#683b3b;margin:0 0 10px}
 .price{font-size:19px;font-weight:bold;color:#a45c49}
@@ -26,8 +27,8 @@ main{max-width:1100px;margin:auto;padding:25px 15px}
 button{font-family:inherit}
 .add{width:100%;border:0;background:#8a4c4b;color:white;padding:12px;border-radius:9px;cursor:pointer;font-size:15px}
 .add:hover{background:#693638}
-.cart{margin:35px 0;background:white;padding:22px;border-radius:15px;box-shadow:0 4px 15px #70443b18}
-.cart h2{color:#713e40}
+.cart,.panel{margin:30px 0;background:white;padding:22px;border-radius:15px;box-shadow:0 4px 15px #70443b18}
+.cart h2,.panel h2{color:#713e40}
 .cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
 .cart-item button{background:#f1ddd5;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
 .total{text-align:right;font-size:21px;font-weight:bold;margin:20px 0}
@@ -35,8 +36,21 @@ button{font-family:inherit}
 .order:disabled{opacity:.5;cursor:not-allowed}
 footer{background:#6b393b;color:white;text-align:center;padding:25px 10px;line-height:1.8}
 .empty{color:#947d75}
+input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dfc9c0;border-radius:8px;font:inherit;background:#fffdfb;color:#49332e}
+label{font-weight:bold;color:#68413e}
+.info{background:#f8e5dc;padding:18px;border-radius:12px;line-height:1.8;margin:15px 0}
+.offer{background:#713e40;color:white;text-align:center;padding:22px;border-radius:14px;line-height:1.8}
+.contact{display:block;text-align:center;text-decoration:none;background:#238b52;color:white;padding:14px;border-radius:9px;margin:12px 0;font-weight:bold}
+.secondary{display:block;text-align:center;text-decoration:none;background:#f1ddd5;color:#683b3b;padding:13px;border-radius:9px;margin:12px 0;font-weight:bold}
+.review{border-bottom:1px solid #eee;padding:12px 0;line-height:1.6}
+.stars{color:#c28a28;font-size:20px}
+#imageViewer{display:none;position:fixed;z-index:1000;inset:0;background:#000e;align-items:center;justify-content:center;padding:20px}
+#imageViewer img{max-width:95%;max-height:85vh;border-radius:12px;object-fit:contain}
+#imageViewer button{position:absolute;top:20px;right:20px;background:white;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
+.small-note{font-size:13px;color:#806b64;line-height:1.6}
 [dir="rtl"] .total{text-align:left}
 [dir="rtl"] .cart-item{flex-direction:row-reverse}
+[dir="rtl"] #imageViewer button{right:auto;left:20px}
 @media(max-width:500px){
 header h1{font-size:30px}
 .products{grid-template-columns:1fr 1fr;gap:12px}
@@ -47,6 +61,7 @@ header h1{font-size:30px}
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -61,12 +76,19 @@ header h1{font-size:30px}
 </section>
 
 <main>
+
+<section class="offer">
+<h2 data-es="🎁 Ofertas especiales" data-ar="🎁 عروض خاصة">🎁 Ofertas especiales</h2>
+<p data-es="Consulta nuestras ofertas y promociones disponibles por WhatsApp." data-ar="اسألنا عن العروض والخصومات المتوفرة عبر واتساب.">Consulta nuestras ofertas y promociones disponibles por WhatsApp.</p>
+<a class="contact" href="https://wa.me/34743011523" target="_blank" rel="noopener" data-es="Consultar ofertas" data-ar="استفسر عن العروض">Consultar ofertas</a>
+</section>
+
 <h2 class="section-title" data-es="Nuestros productos" data-ar="منتجاتنا">Nuestros productos</h2>
 
 <section class="products">
 
 <article class="card">
-<img class="photo" src="cookie.jpg" alt="Cookie Box">
+<img class="photo" src="cookie.jpg" alt="Cookie Box" onclick="openImage(this.src)">
 <div class="cardbody">
 <h3>Cookie Box · 6</h3>
 <div class="price">7.00 €</div>
@@ -75,7 +97,7 @@ header h1{font-size:30px}
 </div></article>
 
 <article class="card">
-<img class="photo" src="brownie.jpg" alt="Brownie Box">
+<img class="photo" src="brownie.jpg" alt="Brownie Box" onclick="openImage(this.src)">
 <div class="cardbody">
 <h3>Brownie Box · 4</h3>
 <div class="price">8.00 €</div>
@@ -84,7 +106,7 @@ header h1{font-size:30px}
 </div></article>
 
 <article class="card">
-<img class="photo" src="kunafa.jpg" alt="Kunafa">
+<img class="photo" src="kunafa.jpg" alt="Kunafa" onclick="openImage(this.src)">
 <div class="cardbody">
 <h3>Kunafa</h3>
 <div class="price">7.50 €</div>
@@ -93,7 +115,7 @@ header h1{font-size:30px}
 </div></article>
 
 <article class="card">
-<img class="photo" src="baklava-piece.jpg" alt="Turkish Baklava">
+<img class="photo" src="baklava-piece.jpg" alt="Turkish Baklava" onclick="openImage(this.src)">
 <div class="cardbody">
 <h3>Turkish Baklava · 1</h3>
 <div class="price">2.00 €</div>
@@ -102,7 +124,7 @@ header h1{font-size:30px}
 </div></article>
 
 <article class="card">
-<img class="photo" src="baklava-box.jpg" alt="Turkish Baklava Box">
+<img class="photo" src="baklava-rolls.jpg" alt="Turkish Baklava Box" onclick="openImage(this.src)">
 <div class="cardbody">
 <h3>Turkish Baklava Box</h3>
 <div class="price">8.00 €</div>
@@ -111,7 +133,7 @@ header h1{font-size:30px}
 </div></article>
 
 <article class="card">
-<img class="photo" src="pizza.jpg" alt="Pizza">
+<img class="photo" src="pizza.jpg" alt="Pizza" onclick="openImage(this.src)">
 <div class="cardbody">
 <h3>Pizza</h3>
 <div class="price">12.00 €</div>
@@ -120,7 +142,7 @@ header h1{font-size:30px}
 </div></article>
 
 <article class="card">
-<img class="photo" src="pide.jpg" alt="Turkish Pide">
+<img class="photo" src="pide.jpg" alt="Turkish Pide" onclick="openImage(this.src)">
 <div class="cardbody">
 <h3>Turkish Pide</h3>
 <div class="price">9.00 €</div>
@@ -136,17 +158,79 @@ header h1{font-size:30px}
 <p class="empty" data-es="Tu carrito está vacío." data-ar="السلة فارغة.">Tu carrito está vacío.</p>
 </div>
 <div class="total">
-<span data-es="Total:" data-ar="المجموع:">Total:</span>
+<span data-es="Total de productos:" data-ar="مجموع المنتجات:">Total de productos:</span>
 <span id="total">0.00 €</span>
 </div>
+</section>
+
+<section class="panel">
+<h2 data-es="📦 Datos de entrega" data-ar="📦 بيانات التوصيل">📦 Datos de entrega</h2>
+
+<label for="customerName" data-es="Nombre" data-ar="الاسم">Nombre</label>
+<input id="customerName" type="text" placeholder="Nombre / الاسم">
+
+<label for="customerAddress" data-es="Dirección de entrega" data-ar="عنوان التوصيل">Dirección de entrega</label>
+<input id="customerAddress" type="text" placeholder="Dirección / العنوان">
+
+<label for="customerArea" data-es="Zona o ciudad" data-ar="المنطقة أو المدينة">Zona o ciudad</label>
+<input id="customerArea" type="text" placeholder="Zona / المنطقة">
+
+<label for="sizeChoice" data-es="Preferencia de tamaño" data-ar="الحجم المطلوب">Preferencia de tamaño</label>
+<select id="sizeChoice">
+<option value="Normal" data-es="Normal" data-ar="عادي">Normal</option>
+<option value="Grande" data-es="Grande (confirmar precio)" data-ar="كبير (يتم تأكيد السعر)">Grande (confirmar precio)</option>
+</select>
+<p class="small-note" data-es="El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido." data-ar="سيتم تأكيد سعر الحجم الكبير عبر واتساب قبل قبول الطلب.">El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido.</p>
+
+<div class="info">
+<strong data-es="Coste de entrega" data-ar="تكلفة التوصيل">Coste de entrega</strong>
+<p data-es="La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido." data-ar="التوصيل حسب المنطقة، وسيتم تأكيد التكلفة عبر واتساب قبل تأكيد الطلب.">La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido.</p>
+</div>
+
 <button class="order" id="orderBtn" onclick="sendOrder()" disabled data-es="Realizar pedido por WhatsApp" data-ar="إرسال الطلب عبر واتساب">Realizar pedido por WhatsApp</button>
 </section>
+
+<section class="panel">
+<h2 data-es="⭐ Opiniones de clientes" data-ar="⭐ آراء الزبائن">⭐ Opiniones de clientes</h2>
+<p data-es="¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp." data-ar="هل جربت منتجاتنا؟ أرسل لنا رأيك عبر واتساب.">¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp.</p>
+
+<label for="rating" data-es="Tu valoración" data-ar="تقييمك">Tu valoración</label>
+<select id="rating">
+<option value="5">⭐⭐⭐⭐⭐</option>
+<option value="4">⭐⭐⭐⭐</option>
+<option value="3">⭐⭐⭐</option>
+<option value="2">⭐⭐</option>
+<option value="1">⭐</option>
+</select>
+
+<label for="reviewText" data-es="Tu comentario" data-ar="تعليقك">Tu comentario</label>
+<textarea id="reviewText" rows="3" placeholder="Escribe tu opinión..."></textarea>
+
+<button class="add" onclick="sendReview()" data-es="Enviar opinión por WhatsApp" data-ar="إرسال التقييم عبر واتساب">Enviar opinión por WhatsApp</button>
+<p class="small-note" data-es="Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página." data-ar="تصل التقييمات مباشرة إلى المتجر ولا تُنشر تلقائياً على هذه الصفحة.">Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página.</p>
+</section>
+
+<section class="panel">
+<h2 data-es="📍 Contacto e información" data-ar="📍 التواصل والمعلومات">📍 Contacto e información</h2>
+<div class="info">
+<p data-es="📦 Entrega: consulta disponibilidad según tu zona." data-ar="📦 التوصيل: استفسر عن إمكانية التوصيل حسب منطقتك.">📦 Entrega: consulta disponibilidad según tu zona.</p>
+<p data-es="🕒 Horario: consulta nuestro horario por WhatsApp." data-ar="🕒 ساعات العمل: استفسر عن مواعيدنا عبر واتساب.">🕒 Horario: consulta nuestro horario por WhatsApp.</p>
+<p data-es="📍 Ubicación: servicio de entrega según la zona." data-ar="📍 الموقع: خدمة التوصيل حسب المنطقة.">📍 Ubicación: servicio de entrega según la zona.</p>
+</div>
+<a class="contact" href="https://wa.me/34743011523" target="_blank" rel="noopener" data-es="Contactar por WhatsApp" data-ar="تواصل معنا عبر واتساب">Contactar por WhatsApp</a>
+</section>
+
 </main>
 
 <footer>
 <strong>Dulce Momento</strong>
 <div data-es="Gracias por elegirnos ❤️" data-ar="شكراً لاختياركم لنا ❤️">Gracias por elegirnos ❤️</div>
 </footer>
+
+<div id="imageViewer" onclick="closeImage()">
+<button onclick="closeImage()" aria-label="Close">×</button>
+<img id="largeImage" src="" alt="Product image">
+</div>
 
 <script>
 const whatsappNumber = "34743011523";
@@ -185,6 +269,7 @@ container.innerHTML = "";
 
 cart.forEach((item, index) => {
 total += item.price * item.quantity;
+
 const row = document.createElement("div");
 row.className = "cart-item";
 
@@ -195,6 +280,7 @@ const price = document.createElement("strong");
 price.textContent = (item.price * item.quantity).toFixed(2) + " €";
 
 const controls = document.createElement("div");
+
 const minus = document.createElement("button");
 minus.textContent = "−";
 minus.onclick = () => changeQuantity(index, -1);
@@ -214,6 +300,7 @@ orderBtn.disabled = false;
 
 function changeLanguage() {
 language = language === "es" ? "ar" : "es";
+
 document.documentElement.lang = language;
 document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
 
@@ -230,7 +317,20 @@ renderCart();
 function sendOrder() {
 if (cart.length === 0) return;
 
+const customerName = document.getElementById("customerName").value.trim();
+const customerAddress = document.getElementById("customerAddress").value.trim();
+const customerArea = document.getElementById("customerArea").value.trim();
+const sizeChoice = document.getElementById("sizeChoice").value;
+
+if (!customerName || !customerAddress || !customerArea) {
+alert(language === "es"
+? "Por favor, completa tu nombre, dirección y zona."
+: "يرجى كتابة الاسم والعنوان والمنطقة.");
+return;
+}
+
 let total = 0;
+
 let message = language === "es"
 ? "Hola, quiero realizar este pedido:\n\n"
 : "مرحباً، أريد طلب المنتجات التالية:\n\n";
@@ -238,13 +338,24 @@ let message = language === "es"
 cart.forEach(item => {
 const subtotal = item.price * item.quantity;
 total += subtotal;
+
 message += item.name + " × " + item.quantity +
 " = " + subtotal.toFixed(2) + " €\n";
 });
 
 message += "\n" +
-(language === "es" ? "Total: " : "المجموع: ") +
-total.toFixed(2) + " €";
+(language === "es" ? "Nombre: " : "الاسم: ") + customerName + "\n" +
+(language === "es" ? "Dirección: " : "العنوان: ") + customerAddress + "\n" +
+(language === "es" ? "Zona: " : "المنطقة: ") + customerArea + "\n" +
+(language === "es" ? "Tamaño preferido: " : "الحجم المطلوب: ") + sizeChoice + "\n\n" +
+(language === "es" ? "Subtotal de productos: " : "مجموع المنتجات: ") +
+total.toFixed(2) + " €\n" +
+(language === "es"
+? "Coste de entrega: por confirmar.\n"
+: "تكلفة التوصيل: يتم تأكيدها لاحقاً.\n") +
+(language === "es"
+? "Precio final pendiente de confirmación de tamaño y entrega."
+: "السعر النهائي بعد تأكيد الحجم والتوصيل.");
 
 window.open(
 "https://wa.me/" + whatsappNumber +
@@ -252,6 +363,39 @@ window.open(
 "_blank"
 );
 }
+
+function sendReview() {
+const rating = document.getElementById("rating").value;
+const review = document.getElementById("reviewText").value.trim();
+
+if (!review) {
+alert(language === "es"
+? "Por favor, escribe tu opinión."
+: "يرجى كتابة تعليقك.");
+return;
+}
+
+const message = language === "es"
+? "Hola, quiero enviar mi opinión:\nValoración: " + rating + "/5\nComentario: " + review
+: "مرحباً، أريد إرسال تقييمي:\nالتقييم: " + rating + "/5\nالتعليق: " + review;
+
+window.open(
+"https://wa.me/" + whatsappNumber +
+"?text=" + encodeURIComponent(message),
+"_blank"
+);
+}
+
+function openImage(src) {
+document.getElementById("largeImage").src = src;
+document.getElementById("imageViewer").style.display = "flex";
+}
+
+function closeImage() {
+document.getElementById("imageViewer").style.display = "none";
+document.getElementById("largeImage").src = "";
+}
 </script>
+
 </body>
 </html>
