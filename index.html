@@ -1,251 +1,189 @@
-<!DOCTYPE html>
-<html lang="es" dir="ltr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dulce Momento</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#fff9f5;color:#49332e}
-header{background:#6b393b;color:white;text-align:center;padding:28px 15px}
-header h1{font-family:Georgia,serif;font-size:36px;margin:5px}
-header p{margin:8px 0}
-.lang{background:#f4d9ce;color:#573536;border:0;border-radius:20px;padding:10px 18px;cursor:pointer;font-weight:bold}
-.hero{text-align:center;padding:35px 15px;background:#f8e5dc}
-.hero h2{font-family:Georgia,serif;font-size:27px;margin:5px}
-.hero p{line-height:1.7}
-main{max-width:1100px;margin:auto;padding:25px 15px}
-.section-title{text-align:center;font-family:Georgia,serif;font-size:27px;color:#713e40;margin:25px 0}
-.category-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
-.category-nav a{display:inline-block;text-decoration:none;background:#f1ddd5;color:#683b3b;padding:12px 20px;border-radius:24px;font-weight:bold}
-.category-nav a:hover{background:#8a4c4b;color:white}
-.category-section{scroll-margin-top:15px;margin:35px 0}
-.category-heading{text-align:center;color:#713e40;font-family:Georgia,serif;font-size:25px;margin:15px 0 20px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #70443b18;border:1px solid #f1dfd7}
-.photo{width:100%;height:210px;object-fit:cover;display:block;background:#f4e8e1;cursor:zoom-in}
-.cardbody{padding:16px}
-.card h3{color:#683b3b;margin:0 0 10px}
-.price{font-size:19px;font-weight:bold;color:#a45c49}
-.card p{color:#765f58;line-height:1.5;min-height:40px}
-button{font-family:inherit}
-.add{width:100%;border:0;background:#8a4c4b;color:white;padding:12px;border-radius:9px;cursor:pointer;font-size:15px}
-.add:hover{background:#693638}
-.cart,.panel{margin:30px 0;background:white;padding:22px;border-radius:15px;box-shadow:0 4px 15px #70443b18}
-.cart h2,.panel h2{color:#713e40}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid #eee}
-.cart-item button{background:#f1ddd5;border:0;border-radius:6px;padding:6px 10px;cursor:pointer}
-.total{text-align:right;font-size:21px;font-weight:bold;margin:20px 0}
-.order{width:100%;background:#238b52;color:white;padding:15px;border:0;border-radius:9px;font-size:17px;cursor:pointer}
-.order:disabled{opacity:.5;cursor:not-allowed}
-footer{background:#6b393b;color:white;text-align:center;padding:25px 10px;line-height:1.8}
-.empty{color:#947d75}
-input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #dfc9c0;border-radius:8px;font:inherit;background:#fffdfb;color:#49332e}
-label{font-weight:bold;color:#68413e}
-.info{background:#f8e5dc;padding:18px;border-radius:12px;line-height:1.8;margin:15px 0}
-.offer{background:#713e40;color:white;text-align:center;padding:22px;border-radius:14px;line-height:1.8}
-.contact{display:block;text-align:center;text-decoration:none;background:#238b52;color:white;padding:14px;border-radius:9px;margin:12px 0;font-weight:bold}
-.review{border-bottom:1px solid #eee;padding:12px 0;line-height:1.6}
-.stars{color:#c28a28;font-size:20px}
-#imageViewer{display:none;position:fixed;z-index:1000;inset:0;background:#000e;align-items:center;justify-content:center;padding:20px}
-#imageViewer img{max-width:95%;max-height:85vh;border-radius:12px;object-fit:contain}
-#imageViewer button{position:absolute;top:20px;right:20px;background:white;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
-.small-note{font-size:13px;color:#806b64;line-height:1.6}
-.store-status{display:inline-block;margin-top:12px;padding:9px 15px;border-radius:20px;background:#fff;color:#573536;font-weight:bold;font-size:14px}
-.store-status.open{background:#e5f5e9;color:#176b38}
-.store-status.closed{background:#fff0e8;color:#8a4c35}
-[dir="rtl"] .total{text-align:left}
-[dir="rtl"] .cart-item{flex-direction:row-reverse}
-[dir="rtl"] #imageViewer button{right:auto;left:20px}
-@media(max-width:500px){
-header h1{font-size:30px}
-.products{grid-template-columns:1fr 1fr;gap:12px}
-.photo{height:145px}
-.cardbody{padding:11px}
-.card h3{font-size:15px}
-.card p{font-size:13px}
-.category-nav a{padding:10px 14px;font-size:14px}
-}
-</style>
-</head>
-<body>
-<header>
-<h1>Dulce Momento</h1>
-<p data-es="Un momento dulce para cada ocasión" data-ar="لحظة حلوة لكل مناسبة">Un momento dulce para cada ocasión</p>
-<button class="lang" onclick="changeLanguage()" id="langBtn">العربية</button>
-</header>
 
-<section class="hero">
-<h2 data-es="Bienvenidos a Dulce Momento" data-ar="أهلاً بكم في Dulce Momento">Bienvenidos a Dulce Momento</h2>
-<p data-es="Deliciosos dulces y sabores preparados con cariño." data-ar="حلويات ونكهات لذيذة محضرة بكل حب.">Deliciosos dulces y sabores preparados con cariño.</p>
-<div id="storeStatus" class="store-status" aria-live="polite"></div>
-<p class="small-note" data-es="Horario: todos los días, de 09:00 a 18:00 (hora de Madrid)." data-ar="ساعات العمل: كل يوم من 09:00 صباحاً إلى 18:00 مساءً (بتوقيت مدريد).">Horario: todos los días, de 09:00 a 18:00 (hora de Madrid).</p>
-</section>
-
-<main>
-<section class="offer">
-<h2 data-es="🎁 Ofertas especiales" data-ar="🎁 عروض خاصة">🎁 Ofertas especiales</h2>
-<p data-es="Consulta nuestras ofertas y promociones disponibles por WhatsApp." data-ar="اسألنا عن العروض والخصومات المتوفرة عبر واتساب.">Consulta nuestras ofertas y promociones disponibles por WhatsApp.</p>
-<a class="contact" href="https://wa.me/34743011523" target="_blank" rel="noopener" data-es="Consultar ofertas" data-ar="استفسر عن العروض">Consultar ofertas</a>
-</section>
-
-<nav class="category-nav" aria-label="Product categories">
-<a href="#sweets" data-es="🍰 Sección de dulces" data-ar="🍰 قسم الحلويات">🍰 Sección de dulces</a>
-<a href="#food" data-es="🍕 Sección de comida" data-ar="🍕 قسم الطعام">🍕 Sección de comida</a>
-</nav>
-
-<section class="category-section" id="sweets">
-<h2 class="category-heading" data-es="🍰 Sección de dulces" data-ar="🍰 قسم الحلويات">🍰 Sección de dulces</h2>
-<div class="products">
-<article class="card">
-<img class="photo" src="cookie.jpg" alt="Cookie Box" onclick="openImage(this.src)">
-<div class="cardbody"><h3>Cookie Box · 6</h3><div class="price">7.00 €</div>
-<p data-es="6 cookies con chocolate." data-ar="علبة من 6 قطع كوكيز بالشوكولاتة.">6 cookies con chocolate.</p>
-<button class="add" onclick="add('Cookie Box · 6',7)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
-</article>
-<article class="card">
-<img class="photo" src="brownie.jpg" alt="Brownie Box" onclick="openImage(this.src)">
-<div class="cardbody"><h3>Brownie Box · 4</h3><div class="price">8.00 €</div>
-<p data-es="4 brownies de chocolate." data-ar="علبة من 4 قطع براونيز بالشوكولاتة.">4 brownies de chocolate.</p>
-<button class="add" onclick="add('Brownie Box · 4',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
-</article>
-<article class="card">
-<img class="photo" src="kunafa.jpg" alt="Kunafa" onclick="openImage(this.src)">
-<div class="cardbody"><h3>Kunafa</h3><div class="price">7.50 €</div>
-<p data-es="Deliciosa kunafa." data-ar="كنافة لذيذة.">Deliciosa kunafa.</p>
-<button class="add" onclick="add('Kunafa',7.5)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
-</article>
-<article class="card">
-<img class="photo" src="baklava-piece.jpg" alt="Turkish Baklava" onclick="openImage(this.src)">
-<div class="cardbody"><h3>Turkish Baklava · 1</h3><div class="price">2.00 €</div>
-<p data-es="Una pieza de baklava turca." data-ar="قطعة واحدة من البقلاوة التركية.">Una pieza de baklava turca.</p>
-<button class="add" onclick="add('Turkish Baklava · 1',2)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
-</article>
-<article class="card">
-<img class="photo" src="baklava-rolls.jpg" alt="Turkish Baklava Box" onclick="openImage(this.src)">
-<div class="cardbody"><h3>Turkish Baklava Box</h3><div class="price">8.00 €</div>
-<p data-es="Caja de baklava turca." data-ar="علبة بقلاوة تركية.">Caja de baklava turca.</p>
-<button class="add" onclick="add('Turkish Baklava Box',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
-</article>
-</div>
-</section>
-
-<section class="category-section" id="food">
-<h2 class="category-heading" data-es="🍕 Sección de comida" data-ar="🍕 قسم الطعام">🍕 Sección de comida</h2>
-<div class="products">
-<article class="card">
-<img class="photo" src="pizza.jpg" alt="Pizza" onclick="openImage(this.src)">
-<div class="cardbody"><h3>Pizza</h3><div class="price">12.00 €</div>
-<p data-es="Pizza recién preparada." data-ar="بيتزا محضرة طازجة.">Pizza recién preparada.</p>
-<button class="add" onclick="add('Pizza',12)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
-</article>
-<article class="card">
-<img class="photo" src="pide.jpg" alt="Turkish Pide" onclick="openImage(this.src)">
-<div class="cardbody"><h3>Turkish Pide</h3><div class="price">9.00 €</div>
-<p data-es="Pide turco tradicional." data-ar="بيده تركية تقليدية.">Pide turco tradicional.</p>
-<button class="add" onclick="add('Turkish Pide',9)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
-</article>
-</div>
-</section>
-
-<section class="cart">
-<h2 data-es="🛒 Tu carrito" data-ar="🛒 سلة مشترياتك">🛒 Tu carrito</h2>
-<div id="cartItems"><p class="empty" data-es="Tu carrito está vacío." data-ar="السلة فارغة.">Tu carrito está vacío.</p></div>
-<div class="total"><span data-es="Total de productos:" data-ar="مجموع المنتجات:">Total de productos:</span> <span id="total">0.00 €</span></div>
-</section>
-
-<section class="panel">
-<h2 data-es="📦 Datos de entrega" data-ar="📦 بيانات التوصيل">📦 بيانات التوصيل</h2>
-<label for="customerName" data-es="Nombre" data-ar="الاسم">Nombre</label>
-<input id="customerName" type="text" placeholder="Nombre / الاسم">
-<label for="customerAddress" data-es="Dirección de entrega" data-ar="عنوان التوصيل">Dirección de entrega</label>
-<input id="customerAddress" type="text" placeholder="Dirección / العنوان">
-<label for="customerArea" data-es="Zona o ciudad" data-ar="المنطقة أو المدينة">Zona o ciudad</label>
-<input id="customerArea" type="text" placeholder="Zona / المنطقة">
-<label for="sizeChoice" data-es="Preferencia de tamaño" data-ar="الحجم المطلوب">Preferencia de tamaño</label>
-<select id="sizeChoice">
-<option value="Normal" data-es="Normal" data-ar="عادي">Normal</option>
-<option value="Grande" data-es="Grande (confirmar precio)" data-ar="كبير (يتم تأكيد السعر)">Grande (confirmar precio)</option>
-</select>
-<p class="small-note" data-es="El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido." data-ar="سيتم تأكيد سعر الحجم الكبير عبر واتساب قبل قبول الطلب.">El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido.</p>
-<div class="info">
-<strong data-es="Coste de entrega" data-ar="تكلفة التوصيل">Coste de entrega</strong>
-<p data-es="La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido." data-ar="التوصيل حسب المنطقة، وسيتم تأكيد التكلفة عبر واتساب قبل تأكيد الطلب.">La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido.</p>
-</div>
-<button class="order" id="orderBtn" onclick="sendOrder()" disabled data-es="Realizar pedido por WhatsApp" data-ar="إرسال الطلب عبر واتساب">Realizar pedido por WhatsApp</button>
-<p class="small-note" id="orderTimingNote" aria-live="polite"></p>
-</section>
-
-<section class="panel">
-<h2 data-es="⭐ Opiniones de clientes" data-ar="⭐ آراء الزبائن">⭐ آراء الزبائن</h2>
-<p data-es="¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp." data-ar="هل جربت منتجاتنا؟ أرسل لنا رأيك عبر واتساب.">¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp.</p>
-<label for="rating" data-es="Tu valoración" data-ar="تقييمك">Tu valoración</label>
-<select id="rating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select>
-<label for="reviewText" data-es="Tu comentario" data-ar="تعليقك">Tu comentario</label>
-<textarea id="reviewText" rows="3" placeholder="Escribe tu opinión..."></textarea>
-<button class="add" onclick="sendReview()" data-es="Enviar opinión por WhatsApp" data-ar="إرسال التقييم عبر واتساب">Enviar opinión por WhatsApp</button>
-<p class="small-note" data-es="Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página." data-ar="تصل التقييمات مباشرة إلى المتجر ولا تُنشر تلقائياً على هذه الصفحة.">Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página.</p>
-</section>
-
-<section class="panel">
-<h2 data-es="📍 Contacto e información" data-ar="📍 التواصل والمعلومات">📍 التواصل والمعلومات</h2>
-<div class="info">
-<p data-es="📦 Entrega: consulta disponibilidad según tu zona." data-ar="📦 التوصيل: استفسر عن إمكانية التوصيل حسب منطقتك.">📦 Entrega: consulta disponibilidad según tu zona.</p>
-<p data-es="🕒 Horario: todos los días de 09:00 a 18:00 (hora de Madrid)." data-ar="🕒 ساعات العمل: كل يوم من 09:00 إلى 18:00 (بتوقيت مدريد).">🕒 Horario: todos los días de 09:00 a 18:00 (hora de Madrid).</p>
-<p data-es="📍 Ubicación: servicio de entrega según la zona." data-ar="📍 الموقع: خدمة التوصيل حسب المنطقة.">📍 Ubicación: خدمة التوصيل حسب المنطقة.</p>
-</div>
-<a class="contact" href="https://wa.me/34743011523" target="_blank" rel="noopener" data-es="Contactar por WhatsApp" data-ar="تواصل معنا عبر واتساب">Contactar por WhatsApp</a>
-</section>
-</main>
-
-<footer><strong>Dulce Momento</strong><div data-es="Gracias por elegirnos ❤️" data-ar="شكراً لاختياركم لنا ❤️">Gracias por elegirnos ❤️</div></footer>
-<div id="imageViewer" onclick="closeImage()"><button onclick="closeImage()" aria-label="Close">×</button><img id="largeImage" src="" alt="Product image"></div>
-
-<script>
 const whatsappNumber = "34743011523";
 const BUSINESS_TIME_ZONE = "Europe/Madrid";
 const OPEN_HOUR = 9;
 const CLOSE_HOUR = 18;
+
 let cart = [];
 let language = "es";
+let customerLocationLink = "";
+
+const englishTranslations = {
+"Un momento dulce para cada ocasión":"A sweet moment for every occasion",
+"Bienvenidos a Dulce Momento":"Welcome to Dulce Momento",
+"Deliciosos dulces y sabores preparados con cariño.":"Delicious sweets and flavors made with love.",
+"Horario: todos los días, de 09:00 a 18:00 (hora de Madrid).":"Opening hours: Daily, 09:00 to 18:00 (Madrid time).",
+"🎁 Ofertas especiales":"🎁 Special Offers",
+"Consulta nuestras ofertas y promociones disponibles por WhatsApp.":"Ask us about our special offers on WhatsApp.",
+"Consultar ofertas":"View Offers",
+"🍰 Sección de dulces":"🍰 Sweets",
+"🍕 Sección de comida":"🍕 Food",
+"6 cookies con chocolate.":"Box of 6 chocolate cookies.",
+"4 brownies de chocolate.":"Box of 4 chocolate brownies.",
+"Deliciosa kunafa.":"Delicious kunafa.",
+"Una pieza de baklava turca.":"One piece of Turkish baklava.",
+"Caja de baklava turca.":"Turkish baklava box.",
+"Pizza recién preparada.":"Freshly prepared pizza.",
+"Pide turco tradicional.":"Traditional Turkish pide.",
+"Añadir":"Add to cart",
+"🛒 Tu carrito":"🛒 Your Cart",
+"Tu carrito está vacío.":"Your cart is empty.",
+"Total de productos:":"Products total:",
+"📦 Datos de entrega":"📦 Delivery Details",
+"Nombre":"Name",
+"Dirección de entrega":"Delivery address",
+"Zona o ciudad":"Area or city",
+"Preferencia de tamaño":"Size preference",
+"Normal":"Regular",
+"Grande (confirmar precio)":"Large (price to be confirmed)",
+"El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido.":"The large size price will be confirmed on WhatsApp before accepting the order.",
+"Coste de entrega":"Delivery cost",
+"La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido.":"Delivery depends on your area. The cost will be confirmed on WhatsApp before your order is accepted.",
+"Realizar pedido por WhatsApp":"Place order via WhatsApp",
+"⭐ Opiniones de clientes":"⭐ Customer Reviews",
+"¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp.":"Have you tried our products? Send us your feedback on WhatsApp.",
+"Tu valoración":"Your rating",
+"Tu comentario":"Your comment",
+"Enviar opinión por WhatsApp":"Send review via WhatsApp",
+"Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página.":"Reviews are sent directly to the store and are not automatically published on this page.",
+"📍 Contacto e información":"📍 Contact and Information",
+"📦 Entrega: consulta disponibilidad según tu zona.":"📦 Delivery: ask about availability in your area.",
+"🕒 Horario: todos los días de 09:00 a 18:00 (hora de Madrid).":"🕒 Opening hours: Daily from 09:00 to 18:00 (Madrid time).",
+"📍 Ubicación: servicio de entrega según la zona.":"📍 Delivery service depends on your area.",
+"Contactar por WhatsApp":"Contact us on WhatsApp",
+"Gracias por elegirnos ❤️":"Thank you for choosing us ❤️"
+};
+
+const arabicTranslations = {
+"Un momento dulce para cada ocasión":"لحظة حلوة لكل مناسبة",
+"Bienvenidos a Dulce Momento":"أهلاً بكم في Dulce Momento",
+"Deliciosos dulces y sabores preparados con cariño.":"حلويات ونكهات لذيذة محضرة بكل حب.",
+"Horario: todos los días, de 09:00 a 18:00 (hora de Madrid).":"ساعات العمل: كل يوم من 09:00 صباحاً إلى 18:00 مساءً (بتوقيت مدريد).",
+"🎁 Ofertas especiales":"🎁 عروض خاصة",
+"Consulta nuestras ofertas y promociones disponibles por WhatsApp.":"اسألنا عن العروض والخصومات المتوفرة عبر واتساب.",
+"Consultar ofertas":"استفسر عن العروض",
+"🍰 Sección de dulces":"🍰 قسم الحلويات",
+"🍕 Sección de comida":"🍕 قسم الطعام",
+"6 cookies con chocolate.":"علبة من 6 قطع كوكيز بالشوكولاتة.",
+"4 brownies de chocolate.":"علبة من 4 قطع براونيز بالشوكولاتة.",
+"Deliciosa kunafa.":"كنافة لذيذة.",
+"Una pieza de baklava turca.":"قطعة واحدة من البقلاوة التركية.",
+"Caja de baklava turca.":"علبة بقلاوة تركية.",
+"Pizza recién preparada.":"بيتزا محضرة طازجة.",
+"Pide turco tradicional.":"بيده تركية تقليدية.",
+"Añadir":"أضف إلى السلة",
+"🛒 Tu carrito":"🛒 سلة مشترياتك",
+"Tu carrito está vacío.":"السلة فارغة.",
+"Total de productos:":"مجموع المنتجات:",
+"📦 Datos de entrega":"📦 بيانات التوصيل",
+"Nombre":"الاسم",
+"Dirección de entrega":"عنوان التوصيل",
+"Zona o ciudad":"المنطقة أو المدينة",
+"Preferencia de tamaño":"الحجم المطلوب",
+"Normal":"عادي",
+"Grande (confirmar precio)":"كبير (يتم تأكيد السعر)",
+"El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido.":"سيتم تأكيد سعر الحجم الكبير عبر واتساب قبل قبول الطلب.",
+"Coste de entrega":"تكلفة التوصيل",
+"La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido.":"التوصيل حسب المنطقة، وسيتم تأكيد التكلفة عبر واتساب قبل تأكيد الطلب.",
+"Realizar pedido por WhatsApp":"إرسال الطلب عبر واتساب",
+"⭐ Opiniones de clientes":"⭐ آراء الزبائن",
+"¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp.":"هل جربت منتجاتنا؟ أرسل لنا رأيك عبر واتساب.",
+"Tu valoración":"تقييمك",
+"Tu comentario":"تعليقك",
+"Enviar opinión por WhatsApp":"إرسال التقييم عبر واتساب",
+"Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página.":"تصل التقييمات مباشرة إلى المتجر ولا تُنشر تلقائياً على هذه الصفحة.",
+"📍 Contacto e información":"📍 التواصل والمعلومات",
+"📦 Entrega: consulta disponibilidad según tu zona.":"📦 التوصيل: استفسر عن إمكانية التوصيل حسب منطقتك.",
+"🕒 Horario: todos los días de 09:00 a 18:00 (hora de Madrid).":"🕒 ساعات العمل: كل يوم من 09:00 إلى 18:00 (بتوقيت مدريد).",
+"📍 Ubicación: servicio de entrega según la zona.":"📍 الموقع: خدمة التوصيل حسب المنطقة.",
+"Contactar por WhatsApp":"تواصل معنا عبر واتساب",
+"Gracias por elegirnos ❤️":"شكراً لاختياركم لنا ❤️"
+};
 
 function madridTimeParts() {
   const parts = new Intl.DateTimeFormat("en-GB", {
     timeZone: BUSINESS_TIME_ZONE,
-    weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+    weekday: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23"
   }).formatToParts(new Date());
+
   const get = type => parts.find(part => part.type === type)?.value;
-  return { weekday: get("weekday"), hour: Number(get("hour")), minute: Number(get("minute")) };
+
+  return {
+    weekday: get("weekday"),
+    hour: Number(get("hour")),
+    minute: Number(get("minute"))
+  };
 }
 
 function isStoreOpen() {
   const now = madridTimeParts();
   const minutes = now.hour * 60 + now.minute;
-  return minutes >= OPEN_HOUR * 60 && minutes < CLOSE_HOUR * 60;
+
+  return minutes >= OPEN_HOUR * 60 &&
+         minutes < CLOSE_HOUR * 60;
 }
 
 function updateStoreStatus() {
   const open = isStoreOpen();
   const status = document.getElementById("storeStatus");
+
   status.className = "store-status " + (open ? "open" : "closed");
-  status.textContent = language === "es"
-    ? (open ? "● Tienda abierta · Atendemos de 09:00 a 18:00" : "● Tienda cerrada · Puedes enviar tu pedido; lo confirmaremos en horario laboral")
-    : (open ? "● المتجر مفتوح · نستقبل طلباتكم من 09:00 إلى 18:00" : "● المتجر مغلق · يمكنك إرسال طلبك وسنؤكده خلال ساعات العمل");
-  document.getElementById("orderTimingNote").textContent = open
-    ? (language === "es" ? "Tu pedido se enviará por WhatsApp durante el horario de atención." : "سيتم إرسال طلبك عبر واتساب خلال ساعات العمل.")
-    : (language === "es" ? "Estamos fuera del horario de atención. Puedes enviar el pedido ahora y lo confirmaremos cuando abramos." : "نحن خارج ساعات العمل. يمكنك إرسال الطلب الآن وسنؤكده عند عودة العمل.");
+
+  const messages = {
+    es: [
+      "● Tienda abierta · Atendemos de 09:00 a 18:00",
+      "● Tienda cerrada · Puedes enviar tu pedido; lo confirmaremos en horario laboral"
+    ],
+    ar: [
+      "● المتجر مفتوح · نستقبل طلباتكم من 09:00 إلى 18:00",
+      "● المتجر مغلق · يمكنك إرسال طلبك وسنؤكده خلال ساعات العمل"
+    ],
+    en: [
+      "● Store open · We are available from 09:00 to 18:00",
+      "● Store closed · You can send your order; we will confirm it during business hours"
+    ]
+  };
+
+  status.textContent = messages[language][open ? 0 : 1];
+
+  const timing = {
+    es: [
+      "Tu pedido se enviará por WhatsApp durante el horario de atención.",
+      "Estamos fuera del horario de atención. Puedes enviar el pedido ahora y lo confirmaremos cuando abramos."
+    ],
+    ar: [
+      "سيتم إرسال طلبك عبر واتساب خلال ساعات العمل.",
+      "نحن خارج ساعات العمل. يمكنك إرسال الطلب الآن وسنؤكده عند عودة العمل."
+    ],
+    en: [
+      "Your order will be sent during business hours.",
+      "We are outside business hours. You can send your order now and we will confirm it when we reopen."
+    ]
+  };
+
+  document.getElementById("orderTimingNote").textContent =
+    timing[language][open ? 0 : 1];
 }
 
 function add(name, price) {
   const item = cart.find(p => p.name === name);
+
   if (item) item.quantity++;
   else cart.push({name, price, quantity:1});
+
   renderCart();
 }
 
 function changeQuantity(index, amount) {
   cart[index].quantity += amount;
-  if (cart[index].quantity <= 0) cart.splice(index, 1);
+
+  if (cart[index].quantity <= 0) {
+    cart.splice(index, 1);
+  }
+
   renderCart();
 }
 
@@ -253,118 +191,382 @@ function renderCart() {
   const container = document.getElementById("cartItems");
   const totalElement = document.getElementById("total");
   const orderBtn = document.getElementById("orderBtn");
+
   if (cart.length === 0) {
-    container.innerHTML = language === "es"
-      ? '<p class="empty">Tu carrito está vacío.</p>'
-      : '<p class="empty">السلة فارغة.</p>';
+    const emptyMessages = {
+      es: "Tu carrito está vacío.",
+      ar: "السلة فارغة.",
+      en: "Your cart is empty."
+    };
+
+    container.innerHTML = "";
+    const p = document.createElement("p");
+    p.className = "empty";
+    p.textContent = emptyMessages[language];
+    container.appendChild(p);
+
     totalElement.textContent = "0.00 €";
     orderBtn.disabled = true;
     return;
   }
+
   let total = 0;
   container.innerHTML = "";
+
   cart.forEach((item, index) => {
     total += item.price * item.quantity;
+
     const row = document.createElement("div");
     row.className = "cart-item";
+
     const name = document.createElement("span");
     name.textContent = item.name + " × " + item.quantity;
+
     const price = document.createElement("strong");
-    price.textContent = (item.price * item.quantity).toFixed(2) + " €";
+    price.textContent =
+      (item.price * item.quantity).toFixed(2) + " €";
+
     const controls = document.createElement("div");
+
     const minus = document.createElement("button");
     minus.textContent = "−";
-    minus.setAttribute("aria-label", language === "es" ? "Quitar uno" : "إنقاص الكمية");
-    minus.onclick = () => changeQuantity(index, -1);
+
     const plus = document.createElement("button");
     plus.textContent = "+";
-    plus.setAttribute("aria-label", language === "es" ? "Añadir uno" : "زيادة الكمية");
+
+    const labels = {
+      es: ["Remove one", "Add one"],
+      ar: ["إنقاص الكمية", "زيادة الكمية"],
+      en: ["Remove one", "Add one"]
+    };
+
+    minus.setAttribute("aria-label", labels[language][0]);
+    plus.setAttribute("aria-label", labels[language][1]);
+
+    minus.onclick = () => changeQuantity(index, -1);
     plus.onclick = () => changeQuantity(index, 1);
+
     controls.append(minus, plus);
     row.append(name, price, controls);
     container.appendChild(row);
   });
+
   totalElement.textContent = total.toFixed(2) + " €";
   orderBtn.disabled = false;
 }
 
 function changeLanguage() {
-  language = language === "es" ? "ar" : "es";
+  const languages = ["es", "ar", "en"];
+  language = languages[(languages.indexOf(language) + 1) % 3];
+
   document.documentElement.lang = language;
-  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  document.documentElement.dir =
+    language === "ar" ? "rtl" : "ltr";
+
   document.querySelectorAll("[data-es]").forEach(element => {
-    element.textContent = element.dataset[language];
+    const spanish = element.dataset.es;
+
+    if (language === "es") {
+      element.textContent = spanish;
+    } else if (language === "ar") {
+      element.textContent = element.dataset.ar || spanish;
+    } else {
+      element.textContent =
+        englishTranslations[spanish] || spanish;
+    }
   });
-  document.getElementById("langBtn").textContent = language === "es" ? "العربية" : "Español";
+
+  const languageButtons = {
+    es: "العربية",
+    ar: "English",
+    en: "Español"
+  };
+
+  document.getElementById("langBtn").textContent =
+    languageButtons[language];
+
+  document.getElementById("customerName").placeholder =
+    language === "ar" ? "الاسم" :
+    language === "en" ? "Name" : "Nombre / الاسم";
+
+  document.getElementById("customerAddress").placeholder =
+    language === "ar" ? "العنوان" :
+    language === "en" ? "Delivery address" : "Dirección / العنوان";
+
+  document.getElementById("customerArea").placeholder =
+    language === "ar" ? "المنطقة" :
+    language === "en" ? "Area / City" : "Zona / المنطقة";
+
+  document.getElementById("reviewText").placeholder =
+    language === "ar" ? "اكتب رأيك..." :
+    language === "en" ? "Write your review..." :
+    "Escribe tu opinión...";
+
+  updateLocationText();
   renderCart();
   updateStoreStatus();
 }
 
-function sendOrder() {
-  if (cart.length === 0) return;
-  const customerName = document.getElementById("customerName").value.trim();
-  const customerAddress = document.getElementById("customerAddress").value.trim();
-  const customerArea = document.getElementById("customerArea").value.trim();
-  const sizeChoice = document.getElementById("sizeChoice").value;
-  if (!customerName || !customerAddress || !customerArea) {
-    alert(language === "es"
-      ? "Por favor, completa tu nombre, dirección y zona."
-      : "يرجى كتابة الاسم والعنوان والمنطقة.");
+function updateLocationText() {
+  const button = document.getElementById("locationBtn");
+  const status = document.getElementById("locationStatus");
+
+  const buttonText = {
+    es: "📍 Compartir mi ubicación",
+    ar: "📍 تحديد موقعي",
+    en: "📍 Share my location"
+  };
+
+  button.textContent = buttonText[language];
+
+  if (customerLocationLink) {
+    const success = {
+      es: "✓ Ubicación añadida al pedido.",
+      ar: "✓ تمت إضافة الموقع إلى الطلب.",
+      en: "✓ Location added to your order."
+    };
+    status.textContent = success[language];
+  } else {
+    const optional = {
+      es: "Compartir tu ubicación es opcional.",
+      ar: "مشاركة موقعك اختيارية.",
+      en: "Sharing your location is optional."
+    };
+    status.textContent = optional[language];
+  }
+}
+
+function getCustomerLocation() {
+  const button = document.getElementById("locationBtn");
+  const status = document.getElementById("locationStatus");
+
+  if (!navigator.geolocation) {
+    status.textContent =
+      language === "ar" ? "المتصفح لا يدعم تحديد الموقع." :
+      language === "en" ? "Your browser does not support location services." :
+      "Tu navegador no admite la geolocalización.";
     return;
   }
+
+  button.disabled = true;
+
+  status.textContent =
+    language === "ar" ? "جارٍ تحديد موقعك..." :
+    language === "en" ? "Getting your location..." :
+    "Obteniendo tu ubicación...";
+
+  navigator.geolocation.getCurrentPosition(
+    position => {
+      const latitude = position.coords.latitude;
+      const longitude = position.coords.longitude;
+
+      customerLocationLink =
+        "https://www.google.com/maps?q=" +
+        latitude + "," + longitude;
+
+      button.disabled = false;
+      updateLocationText();
+    },
+    error => {
+      button.disabled = false;
+
+      const errors = {
+        es: {
+          1: "Has rechazado compartir tu ubicación. Puedes continuar sin ella.",
+          2: "No se pudo determinar tu ubicación. Inténtalo de nuevo.",
+          3: "Se agotó el tiempo para obtener tu ubicación."
+        },
+        ar: {
+          1: "رفضت مشاركة موقعك. يمكنك متابعة الطلب دون الموقع.",
+          2: "تعذر تحديد موقعك. حاول مرة أخرى.",
+          3: "انتهى الوقت المحدد للحصول على موقعك."
+        },
+        en: {
+          1: "You declined location sharing. You can continue without it.",
+          2: "Your location could not be determined. Please try again.",
+          3: "The request to get your location timed out."
+        }
+      };
+
+      status.textContent =
+        errors[language][error.code] ||
+        errors[language][2];
+    },
+    {
+      enableHighAccuracy: true,
+      timeout: 15000,
+      maximumAge: 0
+    }
+  );
+}
+
+function sendOrder() {
+  if (cart.length === 0) return;
+
+  const customerName =
+    document.getElementById("customerName").value.trim();
+
+  const customerAddress =
+    document.getElementById("customerAddress").value.trim();
+
+  const customerArea =
+    document.getElementById("customerArea").value.trim();
+
+  const sizeChoice =
+    document.getElementById("sizeChoice").value;
+
+  if (!customerName || !customerAddress || !customerArea) {
+    const errors = {
+      es: "Por favor, completa tu nombre, dirección y zona.",
+      ar: "يرجى كتابة الاسم والعنوان والمنطقة.",
+      en: "Please enter your name, address and area."
+    };
+
+    alert(errors[language]);
+    return;
+  }
+
   let total = 0;
   const open = isStoreOpen();
-  let message = language === "es"
-    ? "Hola, quiero realizar este pedido:\n\n"
-    : "مرحباً، أريد طلب المنتجات التالية:\n\n";
+
+  const greetings = {
+    es: "Hola, quiero realizar este pedido:",
+    ar: "مرحباً، أريد طلب المنتجات التالية:",
+    en: "Hello, I would like to place this order:"
+  };
+
+  let message = greetings[language] + "\n\n";
+
   cart.forEach(item => {
     const subtotal = item.price * item.quantity;
     total += subtotal;
-    message += item.name + " × " + item.quantity + " = " + subtotal.toFixed(2) + " €\n";
+
+    message += item.name + " × " + item.quantity +
+      " = " + subtotal.toFixed(2) + " €\n";
   });
+
+  const labels = {
+    es: {
+      name: "Nombre: ",
+      address: "Dirección: ",
+      area: "Zona: ",
+      size: "Tamaño preferido: ",
+      total: "Subtotal de productos: ",
+      delivery: "Coste de entrega: por confirmar.",
+      final: "Precio final pendiente de confirmación de tamaño y entrega.",
+      location: "Ubicación de entrega: ",
+      noLocation: "Ubicación: no compartida.",
+      open: "Pedido enviado durante el horario de atención.",
+      closed: "Pedido recibido fuera del horario. Pendiente de confirmación durante el horario laboral (09:00–18:00, hora de Madrid)."
+    },
+    ar: {
+      name: "الاسم: ",
+      address: "العنوان: ",
+      area: "المنطقة: ",
+      size: "الحجم المطلوب: ",
+      total: "مجموع المنتجات: ",
+      delivery: "تكلفة التوصيل: يتم تأكيدها لاحقاً.",
+      final: "السعر النهائي بعد تأكيد الحجم والتوصيل.",
+      location: "رابط موقع التوصيل: ",
+      noLocation: "الموقع: لم تتم مشاركته.",
+      open: "تم إرسال الطلب خلال ساعات العمل.",
+      closed: "تم إرسال الطلب خارج ساعات العمل. بانتظار التأكيد خلال ساعات العمل (09:00–18:00 بتوقيت مدريد)."
+    },
+    en: {
+      name: "Name: ",
+      address: "Address: ",
+      area: "Area: ",
+      size: "Preferred size: ",
+      total: "Products subtotal: ",
+      delivery: "Delivery cost: To be confirmed.",
+      final: "Final price pending size and delivery confirmation.",
+      location: "Delivery location: ",
+      noLocation: "Location: Not shared.",
+      open: "Order sent during business hours.",
+      closed: "Order received outside business hours. Pending confirmation during business hours (09:00–18:00 Madrid time)."
+    }
+  };
+
+  const text = labels[language];
+
   message += "\n" +
-    (language === "es" ? "Nombre: " : "الاسم: ") + customerName + "\n" +
-    (language === "es" ? "Dirección: " : "العنوان: ") + customerAddress + "\n" +
-    (language === "es" ? "Zona: " : "المنطقة: ") + customerArea + "\n" +
-    (language === "es" ? "Tamaño preferido: " : "الحجم المطلوب: ") + sizeChoice + "\n\n" +
-    (language === "es" ? "Subtotal de productos: " : "مجموع المنتجات: ") + total.toFixed(2) + " €\n" +
-    (language === "es" ? "Coste de entrega: por confirmar.\n" : "تكلفة التوصيل: يتم تأكيدها لاحقاً.\n") +
-    (language === "es"
-      ? "Precio final pendiente de confirmación de tamaño y entrega.\n"
-      : "السعر النهائي بعد تأكيد الحجم والتوصيل.\n") +
-    (open
-      ? (language === "es" ? "\nPedido enviado durante el horario de atención." : "\nتم إرسال الطلب خلال ساعات العمل.")
-      : (language === "es" ? "\nPedido recibido fuera del horario. Pendiente de confirmación durante el horario laboral (09:00–18:00, hora de Madrid)." : "\nتم إرسال الطلب خارج ساعات العمل. بانتظار التأكيد خلال ساعات العمل (09:00–18:00 بتوقيت مدريد)."));
-  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+    text.name + customerName + "\n" +
+    text.address + customerAddress + "\n" +
+    text.area + customerArea + "\n" +
+    text.size + sizeChoice + "\n\n" +
+    text.total + total.toFixed(2) + " €\n" +
+    text.delivery + "\n" +
+    text.final + "\n\n";
+
+  if (customerLocationLink) {
+    message += text.location + "\n" +
+      customerLocationLink + "\n\n";
+  } else {
+    message += text.noLocation + "\n\n";
+  }
+
+  message += open ? text.open : text.closed;
+
+  const whatsappURL =
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message);
+
+  window.open(whatsappURL, "_blank");
 }
 
 function sendReview() {
   const rating = document.getElementById("rating").value;
   const review = document.getElementById("reviewText").value.trim();
+
   if (!review) {
-    alert(language === "es" ? "Por favor, escribe tu opinión." : "يرجى كتابة تعليقك.");
+    const errors = {
+      es: "Por favor, escribe tu opinión.",
+      ar: "يرجى كتابة تعليقك.",
+      en: "Please write your review."
+    };
+
+    alert(errors[language]);
     return;
   }
-  const message = language === "es"
-    ? "Hola, quiero enviar mi opinión:\nValoración: " + rating + "/5\nComentario: " + review
-    : "مرحباً، أريد إرسال تقييمي:\nالتقييم: " + rating + "/5\nالتعليق: " + review;
-  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+
+  const messages = {
+    es: "Hola, quiero enviar mi opinión:\nValoración: ",
+    ar: "مرحباً، أريد إرسال تقييمي:\nالتقييم: ",
+    en: "Hello, I would like to send my review:\nRating: "
+  };
+
+  const commentLabels = {
+    es: "\nComentario: ",
+    ar: "\nالتعليق: ",
+    en: "\nComment: "
+  };
+
+  const message =
+    messages[language] + rating + "/5" +
+    commentLabels[language] + review;
+
+  window.open(
+    "https://wa.me/" + whatsappNumber +
+    "?text=" + encodeURIComponent(message),
+    "_blank"
+  );
 }
 
 function openImage(src) {
   document.getElementById("largeImage").src = src;
   document.getElementById("imageViewer").style.display = "flex";
 }
+
 function closeImage() {
   document.getElementById("imageViewer").style.display = "none";
   document.getElementById("largeImage").src = "";
 }
+
 document.addEventListener("keydown", event => {
   if (event.key === "Escape") closeImage();
 });
+
 renderCart();
 updateStoreStatus();
+updateLocationText();
 setInterval(updateStoreStatus, 60000);
-</script>
-</body>
-</html>
