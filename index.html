@@ -4,7 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Dulce Momento</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#fff9f5;color:#49332e}
@@ -17,6 +16,11 @@ header p{margin:8px 0}
 .hero p{line-height:1.7}
 main{max-width:1100px;margin:auto;padding:25px 15px}
 .section-title{text-align:center;font-family:Georgia,serif;font-size:27px;color:#713e40;margin:25px 0}
+.category-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
+.category-nav a{display:inline-block;text-decoration:none;background:#f1ddd5;color:#683b3b;padding:12px 20px;border-radius:24px;font-weight:bold}
+.category-nav a:hover{background:#8a4c4b;color:white}
+.category-section{scroll-margin-top:15px;margin:35px 0}
+.category-heading{text-align:center;color:#713e40;font-family:Georgia,serif;font-size:25px;margin:15px 0 20px}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .card{background:white;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px #70443b18;border:1px solid #f1dfd7}
 .photo{width:100%;height:210px;object-fit:cover;display:block;background:#f4e8e1;cursor:zoom-in}
@@ -41,13 +45,15 @@ label{font-weight:bold;color:#68413e}
 .info{background:#f8e5dc;padding:18px;border-radius:12px;line-height:1.8;margin:15px 0}
 .offer{background:#713e40;color:white;text-align:center;padding:22px;border-radius:14px;line-height:1.8}
 .contact{display:block;text-align:center;text-decoration:none;background:#238b52;color:white;padding:14px;border-radius:9px;margin:12px 0;font-weight:bold}
-.secondary{display:block;text-align:center;text-decoration:none;background:#f1ddd5;color:#683b3b;padding:13px;border-radius:9px;margin:12px 0;font-weight:bold}
 .review{border-bottom:1px solid #eee;padding:12px 0;line-height:1.6}
 .stars{color:#c28a28;font-size:20px}
 #imageViewer{display:none;position:fixed;z-index:1000;inset:0;background:#000e;align-items:center;justify-content:center;padding:20px}
 #imageViewer img{max-width:95%;max-height:85vh;border-radius:12px;object-fit:contain}
 #imageViewer button{position:absolute;top:20px;right:20px;background:white;border:0;border-radius:50%;width:42px;height:42px;font-size:24px;cursor:pointer}
 .small-note{font-size:13px;color:#806b64;line-height:1.6}
+.store-status{display:inline-block;margin-top:12px;padding:9px 15px;border-radius:20px;background:#fff;color:#573536;font-weight:bold;font-size:14px}
+.store-status.open{background:#e5f5e9;color:#176b38}
+.store-status.closed{background:#fff0e8;color:#8a4c35}
 [dir="rtl"] .total{text-align:left}
 [dir="rtl"] .cart-item{flex-direction:row-reverse}
 [dir="rtl"] #imageViewer button{right:auto;left:20px}
@@ -58,12 +64,11 @@ header h1{font-size:30px}
 .cardbody{padding:11px}
 .card h3{font-size:15px}
 .card p{font-size:13px}
+.category-nav a{padding:10px 14px;font-size:14px}
 }
 </style>
 </head>
-
 <body>
-
 <header>
 <h1>Dulce Momento</h1>
 <p data-es="Un momento dulce para cada ocasión" data-ar="لحظة حلوة لكل مناسبة">Un momento dulce para cada ocasión</p>
@@ -73,329 +78,293 @@ header h1{font-size:30px}
 <section class="hero">
 <h2 data-es="Bienvenidos a Dulce Momento" data-ar="أهلاً بكم في Dulce Momento">Bienvenidos a Dulce Momento</h2>
 <p data-es="Deliciosos dulces y sabores preparados con cariño." data-ar="حلويات ونكهات لذيذة محضرة بكل حب.">Deliciosos dulces y sabores preparados con cariño.</p>
+<div id="storeStatus" class="store-status" aria-live="polite"></div>
+<p class="small-note" data-es="Horario: todos los días, de 09:00 a 18:00 (hora de Madrid)." data-ar="ساعات العمل: كل يوم من 09:00 صباحاً إلى 18:00 مساءً (بتوقيت مدريد).">Horario: todos los días, de 09:00 a 18:00 (hora de Madrid).</p>
 </section>
 
 <main>
-
 <section class="offer">
 <h2 data-es="🎁 Ofertas especiales" data-ar="🎁 عروض خاصة">🎁 Ofertas especiales</h2>
 <p data-es="Consulta nuestras ofertas y promociones disponibles por WhatsApp." data-ar="اسألنا عن العروض والخصومات المتوفرة عبر واتساب.">Consulta nuestras ofertas y promociones disponibles por WhatsApp.</p>
 <a class="contact" href="https://wa.me/34743011523" target="_blank" rel="noopener" data-es="Consultar ofertas" data-ar="استفسر عن العروض">Consultar ofertas</a>
 </section>
 
-<h2 class="section-title" data-es="Nuestros productos" data-ar="منتجاتنا">Nuestros productos</h2>
+<nav class="category-nav" aria-label="Product categories">
+<a href="#sweets" data-es="🍰 Sección de dulces" data-ar="🍰 قسم الحلويات">🍰 Sección de dulces</a>
+<a href="#food" data-es="🍕 Sección de comida" data-ar="🍕 قسم الطعام">🍕 Sección de comida</a>
+</nav>
 
-<section class="products">
-
+<section class="category-section" id="sweets">
+<h2 class="category-heading" data-es="🍰 Sección de dulces" data-ar="🍰 قسم الحلويات">🍰 Sección de dulces</h2>
+<div class="products">
 <article class="card">
 <img class="photo" src="cookie.jpg" alt="Cookie Box" onclick="openImage(this.src)">
-<div class="cardbody">
-<h3>Cookie Box · 6</h3>
-<div class="price">7.00 €</div>
+<div class="cardbody"><h3>Cookie Box · 6</h3><div class="price">7.00 €</div>
 <p data-es="6 cookies con chocolate." data-ar="علبة من 6 قطع كوكيز بالشوكولاتة.">6 cookies con chocolate.</p>
-<button class="add" onclick="add('Cookie Box · 6',7)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-</div></article>
-
+<button class="add" onclick="add('Cookie Box · 6',7)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
+</article>
 <article class="card">
 <img class="photo" src="brownie.jpg" alt="Brownie Box" onclick="openImage(this.src)">
-<div class="cardbody">
-<h3>Brownie Box · 4</h3>
-<div class="price">8.00 €</div>
+<div class="cardbody"><h3>Brownie Box · 4</h3><div class="price">8.00 €</div>
 <p data-es="4 brownies de chocolate." data-ar="علبة من 4 قطع براونيز بالشوكولاتة.">4 brownies de chocolate.</p>
-<button class="add" onclick="add('Brownie Box · 4',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-</div></article>
-
+<button class="add" onclick="add('Brownie Box · 4',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
+</article>
 <article class="card">
 <img class="photo" src="kunafa.jpg" alt="Kunafa" onclick="openImage(this.src)">
-<div class="cardbody">
-<h3>Kunafa</h3>
-<div class="price">7.50 €</div>
+<div class="cardbody"><h3>Kunafa</h3><div class="price">7.50 €</div>
 <p data-es="Deliciosa kunafa." data-ar="كنافة لذيذة.">Deliciosa kunafa.</p>
-<button class="add" onclick="add('Kunafa',7.5)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-</div></article>
-
+<button class="add" onclick="add('Kunafa',7.5)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
+</article>
 <article class="card">
 <img class="photo" src="baklava-piece.jpg" alt="Turkish Baklava" onclick="openImage(this.src)">
-<div class="cardbody">
-<h3>Turkish Baklava · 1</h3>
-<div class="price">2.00 €</div>
+<div class="cardbody"><h3>Turkish Baklava · 1</h3><div class="price">2.00 €</div>
 <p data-es="Una pieza de baklava turca." data-ar="قطعة واحدة من البقلاوة التركية.">Una pieza de baklava turca.</p>
-<button class="add" onclick="add('Turkish Baklava · 1',2)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-</div></article>
-
+<button class="add" onclick="add('Turkish Baklava · 1',2)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
+</article>
 <article class="card">
 <img class="photo" src="baklava-rolls.jpg" alt="Turkish Baklava Box" onclick="openImage(this.src)">
-<div class="cardbody">
-<h3>Turkish Baklava Box</h3>
-<div class="price">8.00 €</div>
+<div class="cardbody"><h3>Turkish Baklava Box</h3><div class="price">8.00 €</div>
 <p data-es="Caja de baklava turca." data-ar="علبة بقلاوة تركية.">Caja de baklava turca.</p>
-<button class="add" onclick="add('Turkish Baklava Box',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-</div></article>
+<button class="add" onclick="add('Turkish Baklava Box',8)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
+</article>
+</div>
+</section>
 
+<section class="category-section" id="food">
+<h2 class="category-heading" data-es="🍕 Sección de comida" data-ar="🍕 قسم الطعام">🍕 Sección de comida</h2>
+<div class="products">
 <article class="card">
 <img class="photo" src="pizza.jpg" alt="Pizza" onclick="openImage(this.src)">
-<div class="cardbody">
-<h3>Pizza</h3>
-<div class="price">12.00 €</div>
+<div class="cardbody"><h3>Pizza</h3><div class="price">12.00 €</div>
 <p data-es="Pizza recién preparada." data-ar="بيتزا محضرة طازجة.">Pizza recién preparada.</p>
-<button class="add" onclick="add('Pizza',12)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-</div></article>
-
+<button class="add" onclick="add('Pizza',12)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
+</article>
 <article class="card">
 <img class="photo" src="pide.jpg" alt="Turkish Pide" onclick="openImage(this.src)">
-<div class="cardbody">
-<h3>Turkish Pide</h3>
-<div class="price">9.00 €</div>
+<div class="cardbody"><h3>Turkish Pide</h3><div class="price">9.00 €</div>
 <p data-es="Pide turco tradicional." data-ar="بيده تركية تقليدية.">Pide turco tradicional.</p>
-<button class="add" onclick="add('Turkish Pide',9)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button>
-</div></article>
-
+<button class="add" onclick="add('Turkish Pide',9)" data-es="Añadir" data-ar="أضف إلى السلة">Añadir</button></div>
+</article>
+</div>
 </section>
 
 <section class="cart">
 <h2 data-es="🛒 Tu carrito" data-ar="🛒 سلة مشترياتك">🛒 Tu carrito</h2>
-<div id="cartItems">
-<p class="empty" data-es="Tu carrito está vacío." data-ar="السلة فارغة.">Tu carrito está vacío.</p>
-</div>
-<div class="total">
-<span data-es="Total de productos:" data-ar="مجموع المنتجات:">Total de productos:</span>
-<span id="total">0.00 €</span>
-</div>
+<div id="cartItems"><p class="empty" data-es="Tu carrito está vacío." data-ar="السلة فارغة.">Tu carrito está vacío.</p></div>
+<div class="total"><span data-es="Total de productos:" data-ar="مجموع المنتجات:">Total de productos:</span> <span id="total">0.00 €</span></div>
 </section>
 
 <section class="panel">
-<h2 data-es="📦 Datos de entrega" data-ar="📦 بيانات التوصيل">📦 Datos de entrega</h2>
-
+<h2 data-es="📦 Datos de entrega" data-ar="📦 بيانات التوصيل">📦 بيانات التوصيل</h2>
 <label for="customerName" data-es="Nombre" data-ar="الاسم">Nombre</label>
 <input id="customerName" type="text" placeholder="Nombre / الاسم">
-
 <label for="customerAddress" data-es="Dirección de entrega" data-ar="عنوان التوصيل">Dirección de entrega</label>
 <input id="customerAddress" type="text" placeholder="Dirección / العنوان">
-
 <label for="customerArea" data-es="Zona o ciudad" data-ar="المنطقة أو المدينة">Zona o ciudad</label>
 <input id="customerArea" type="text" placeholder="Zona / المنطقة">
-
 <label for="sizeChoice" data-es="Preferencia de tamaño" data-ar="الحجم المطلوب">Preferencia de tamaño</label>
 <select id="sizeChoice">
 <option value="Normal" data-es="Normal" data-ar="عادي">Normal</option>
 <option value="Grande" data-es="Grande (confirmar precio)" data-ar="كبير (يتم تأكيد السعر)">Grande (confirmar precio)</option>
 </select>
 <p class="small-note" data-es="El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido." data-ar="سيتم تأكيد سعر الحجم الكبير عبر واتساب قبل قبول الطلب.">El precio de un tamaño grande se confirmará por WhatsApp antes de aceptar el pedido.</p>
-
 <div class="info">
 <strong data-es="Coste de entrega" data-ar="تكلفة التوصيل">Coste de entrega</strong>
 <p data-es="La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido." data-ar="التوصيل حسب المنطقة، وسيتم تأكيد التكلفة عبر واتساب قبل تأكيد الطلب.">La entrega depende de la zona. El coste se confirmará por WhatsApp antes de confirmar el pedido.</p>
 </div>
-
 <button class="order" id="orderBtn" onclick="sendOrder()" disabled data-es="Realizar pedido por WhatsApp" data-ar="إرسال الطلب عبر واتساب">Realizar pedido por WhatsApp</button>
+<p class="small-note" id="orderTimingNote" aria-live="polite"></p>
 </section>
 
 <section class="panel">
-<h2 data-es="⭐ Opiniones de clientes" data-ar="⭐ آراء الزبائن">⭐ Opiniones de clientes</h2>
+<h2 data-es="⭐ Opiniones de clientes" data-ar="⭐ آراء الزبائن">⭐ آراء الزبائن</h2>
 <p data-es="¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp." data-ar="هل جربت منتجاتنا؟ أرسل لنا رأيك عبر واتساب.">¿Has probado nuestros productos? Envíanos tu opinión por WhatsApp.</p>
-
 <label for="rating" data-es="Tu valoración" data-ar="تقييمك">Tu valoración</label>
-<select id="rating">
-<option value="5">⭐⭐⭐⭐⭐</option>
-<option value="4">⭐⭐⭐⭐</option>
-<option value="3">⭐⭐⭐</option>
-<option value="2">⭐⭐</option>
-<option value="1">⭐</option>
-</select>
-
+<select id="rating"><option value="5">⭐⭐⭐⭐⭐</option><option value="4">⭐⭐⭐⭐</option><option value="3">⭐⭐⭐</option><option value="2">⭐⭐</option><option value="1">⭐</option></select>
 <label for="reviewText" data-es="Tu comentario" data-ar="تعليقك">Tu comentario</label>
 <textarea id="reviewText" rows="3" placeholder="Escribe tu opinión..."></textarea>
-
 <button class="add" onclick="sendReview()" data-es="Enviar opinión por WhatsApp" data-ar="إرسال التقييم عبر واتساب">Enviar opinión por WhatsApp</button>
 <p class="small-note" data-es="Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página." data-ar="تصل التقييمات مباشرة إلى المتجر ولا تُنشر تلقائياً على هذه الصفحة.">Las opiniones se envían directamente a la tienda y no se publican automáticamente en esta página.</p>
 </section>
 
 <section class="panel">
-<h2 data-es="📍 Contacto e información" data-ar="📍 التواصل والمعلومات">📍 Contacto e información</h2>
+<h2 data-es="📍 Contacto e información" data-ar="📍 التواصل والمعلومات">📍 التواصل والمعلومات</h2>
 <div class="info">
 <p data-es="📦 Entrega: consulta disponibilidad según tu zona." data-ar="📦 التوصيل: استفسر عن إمكانية التوصيل حسب منطقتك.">📦 Entrega: consulta disponibilidad según tu zona.</p>
-<p data-es="🕒 Horario: consulta nuestro horario por WhatsApp." data-ar="🕒 ساعات العمل: استفسر عن مواعيدنا عبر واتساب.">🕒 Horario: consulta nuestro horario por WhatsApp.</p>
-<p data-es="📍 Ubicación: servicio de entrega según la zona." data-ar="📍 الموقع: خدمة التوصيل حسب المنطقة.">📍 Ubicación: servicio de entrega según la zona.</p>
+<p data-es="🕒 Horario: todos los días de 09:00 a 18:00 (hora de Madrid)." data-ar="🕒 ساعات العمل: كل يوم من 09:00 إلى 18:00 (بتوقيت مدريد).">🕒 Horario: todos los días de 09:00 a 18:00 (hora de Madrid).</p>
+<p data-es="📍 Ubicación: servicio de entrega según la zona." data-ar="📍 الموقع: خدمة التوصيل حسب المنطقة.">📍 Ubicación: خدمة التوصيل حسب المنطقة.</p>
 </div>
 <a class="contact" href="https://wa.me/34743011523" target="_blank" rel="noopener" data-es="Contactar por WhatsApp" data-ar="تواصل معنا عبر واتساب">Contactar por WhatsApp</a>
 </section>
-
 </main>
 
-<footer>
-<strong>Dulce Momento</strong>
-<div data-es="Gracias por elegirnos ❤️" data-ar="شكراً لاختياركم لنا ❤️">Gracias por elegirnos ❤️</div>
-</footer>
-
-<div id="imageViewer" onclick="closeImage()">
-<button onclick="closeImage()" aria-label="Close">×</button>
-<img id="largeImage" src="" alt="Product image">
-</div>
+<footer><strong>Dulce Momento</strong><div data-es="Gracias por elegirnos ❤️" data-ar="شكراً لاختياركم لنا ❤️">Gracias por elegirnos ❤️</div></footer>
+<div id="imageViewer" onclick="closeImage()"><button onclick="closeImage()" aria-label="Close">×</button><img id="largeImage" src="" alt="Product image"></div>
 
 <script>
 const whatsappNumber = "34743011523";
+const BUSINESS_TIME_ZONE = "Europe/Madrid";
+const OPEN_HOUR = 9;
+const CLOSE_HOUR = 18;
 let cart = [];
 let language = "es";
 
+function madridTimeParts() {
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: BUSINESS_TIME_ZONE,
+    weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+  }).formatToParts(new Date());
+  const get = type => parts.find(part => part.type === type)?.value;
+  return { weekday: get("weekday"), hour: Number(get("hour")), minute: Number(get("minute")) };
+}
+
+function isStoreOpen() {
+  const now = madridTimeParts();
+  const minutes = now.hour * 60 + now.minute;
+  return minutes >= OPEN_HOUR * 60 && minutes < CLOSE_HOUR * 60;
+}
+
+function updateStoreStatus() {
+  const open = isStoreOpen();
+  const status = document.getElementById("storeStatus");
+  status.className = "store-status " + (open ? "open" : "closed");
+  status.textContent = language === "es"
+    ? (open ? "● Tienda abierta · Atendemos de 09:00 a 18:00" : "● Tienda cerrada · Puedes enviar tu pedido; lo confirmaremos en horario laboral")
+    : (open ? "● المتجر مفتوح · نستقبل طلباتكم من 09:00 إلى 18:00" : "● المتجر مغلق · يمكنك إرسال طلبك وسنؤكده خلال ساعات العمل");
+  document.getElementById("orderTimingNote").textContent = open
+    ? (language === "es" ? "Tu pedido se enviará por WhatsApp durante el horario de atención." : "سيتم إرسال طلبك عبر واتساب خلال ساعات العمل.")
+    : (language === "es" ? "Estamos fuera del horario de atención. Puedes enviar el pedido ahora y lo confirmaremos cuando abramos." : "نحن خارج ساعات العمل. يمكنك إرسال الطلب الآن وسنؤكده عند عودة العمل.");
+}
+
 function add(name, price) {
-const item = cart.find(p => p.name === name);
-if (item) item.quantity++;
-else cart.push({name, price, quantity:1});
-renderCart();
+  const item = cart.find(p => p.name === name);
+  if (item) item.quantity++;
+  else cart.push({name, price, quantity:1});
+  renderCart();
 }
 
 function changeQuantity(index, amount) {
-cart[index].quantity += amount;
-if (cart[index].quantity <= 0) cart.splice(index, 1);
-renderCart();
+  cart[index].quantity += amount;
+  if (cart[index].quantity <= 0) cart.splice(index, 1);
+  renderCart();
 }
 
 function renderCart() {
-const container = document.getElementById("cartItems");
-const totalElement = document.getElementById("total");
-const orderBtn = document.getElementById("orderBtn");
-
-if (cart.length === 0) {
-container.innerHTML = language === "es"
-? '<p class="empty">Tu carrito está vacío.</p>'
-: '<p class="empty">السلة فارغة.</p>';
-totalElement.textContent = "0.00 €";
-orderBtn.disabled = true;
-return;
-}
-
-let total = 0;
-container.innerHTML = "";
-
-cart.forEach((item, index) => {
-total += item.price * item.quantity;
-
-const row = document.createElement("div");
-row.className = "cart-item";
-
-const name = document.createElement("span");
-name.textContent = item.name + " × " + item.quantity;
-
-const price = document.createElement("strong");
-price.textContent = (item.price * item.quantity).toFixed(2) + " €";
-
-const controls = document.createElement("div");
-
-const minus = document.createElement("button");
-minus.textContent = "−";
-minus.onclick = () => changeQuantity(index, -1);
-
-const plus = document.createElement("button");
-plus.textContent = "+";
-plus.onclick = () => changeQuantity(index, 1);
-
-controls.append(minus, plus);
-row.append(name, price, controls);
-container.appendChild(row);
-});
-
-totalElement.textContent = total.toFixed(2) + " €";
-orderBtn.disabled = false;
+  const container = document.getElementById("cartItems");
+  const totalElement = document.getElementById("total");
+  const orderBtn = document.getElementById("orderBtn");
+  if (cart.length === 0) {
+    container.innerHTML = language === "es"
+      ? '<p class="empty">Tu carrito está vacío.</p>'
+      : '<p class="empty">السلة فارغة.</p>';
+    totalElement.textContent = "0.00 €";
+    orderBtn.disabled = true;
+    return;
+  }
+  let total = 0;
+  container.innerHTML = "";
+  cart.forEach((item, index) => {
+    total += item.price * item.quantity;
+    const row = document.createElement("div");
+    row.className = "cart-item";
+    const name = document.createElement("span");
+    name.textContent = item.name + " × " + item.quantity;
+    const price = document.createElement("strong");
+    price.textContent = (item.price * item.quantity).toFixed(2) + " €";
+    const controls = document.createElement("div");
+    const minus = document.createElement("button");
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", language === "es" ? "Quitar uno" : "إنقاص الكمية");
+    minus.onclick = () => changeQuantity(index, -1);
+    const plus = document.createElement("button");
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", language === "es" ? "Añadir uno" : "زيادة الكمية");
+    plus.onclick = () => changeQuantity(index, 1);
+    controls.append(minus, plus);
+    row.append(name, price, controls);
+    container.appendChild(row);
+  });
+  totalElement.textContent = total.toFixed(2) + " €";
+  orderBtn.disabled = false;
 }
 
 function changeLanguage() {
-language = language === "es" ? "ar" : "es";
-
-document.documentElement.lang = language;
-document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
-
-document.querySelectorAll("[data-es]").forEach(element => {
-element.textContent = element.dataset[language];
-});
-
-document.getElementById("langBtn").textContent =
-language === "es" ? "العربية" : "Español";
-
-renderCart();
+  language = language === "es" ? "ar" : "es";
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-es]").forEach(element => {
+    element.textContent = element.dataset[language];
+  });
+  document.getElementById("langBtn").textContent = language === "es" ? "العربية" : "Español";
+  renderCart();
+  updateStoreStatus();
 }
 
 function sendOrder() {
-if (cart.length === 0) return;
-
-const customerName = document.getElementById("customerName").value.trim();
-const customerAddress = document.getElementById("customerAddress").value.trim();
-const customerArea = document.getElementById("customerArea").value.trim();
-const sizeChoice = document.getElementById("sizeChoice").value;
-
-if (!customerName || !customerAddress || !customerArea) {
-alert(language === "es"
-? "Por favor, completa tu nombre, dirección y zona."
-: "يرجى كتابة الاسم والعنوان والمنطقة.");
-return;
-}
-
-let total = 0;
-
-let message = language === "es"
-? "Hola, quiero realizar este pedido:\n\n"
-: "مرحباً، أريد طلب المنتجات التالية:\n\n";
-
-cart.forEach(item => {
-const subtotal = item.price * item.quantity;
-total += subtotal;
-
-message += item.name + " × " + item.quantity +
-" = " + subtotal.toFixed(2) + " €\n";
-});
-
-message += "\n" +
-(language === "es" ? "Nombre: " : "الاسم: ") + customerName + "\n" +
-(language === "es" ? "Dirección: " : "العنوان: ") + customerAddress + "\n" +
-(language === "es" ? "Zona: " : "المنطقة: ") + customerArea + "\n" +
-(language === "es" ? "Tamaño preferido: " : "الحجم المطلوب: ") + sizeChoice + "\n\n" +
-(language === "es" ? "Subtotal de productos: " : "مجموع المنتجات: ") +
-total.toFixed(2) + " €\n" +
-(language === "es"
-? "Coste de entrega: por confirmar.\n"
-: "تكلفة التوصيل: يتم تأكيدها لاحقاً.\n") +
-(language === "es"
-? "Precio final pendiente de confirmación de tamaño y entrega."
-: "السعر النهائي بعد تأكيد الحجم والتوصيل.");
-
-window.open(
-"https://wa.me/" + whatsappNumber +
-"?text=" + encodeURIComponent(message),
-"_blank"
-);
+  if (cart.length === 0) return;
+  const customerName = document.getElementById("customerName").value.trim();
+  const customerAddress = document.getElementById("customerAddress").value.trim();
+  const customerArea = document.getElementById("customerArea").value.trim();
+  const sizeChoice = document.getElementById("sizeChoice").value;
+  if (!customerName || !customerAddress || !customerArea) {
+    alert(language === "es"
+      ? "Por favor, completa tu nombre, dirección y zona."
+      : "يرجى كتابة الاسم والعنوان والمنطقة.");
+    return;
+  }
+  let total = 0;
+  const open = isStoreOpen();
+  let message = language === "es"
+    ? "Hola, quiero realizar este pedido:\n\n"
+    : "مرحباً، أريد طلب المنتجات التالية:\n\n";
+  cart.forEach(item => {
+    const subtotal = item.price * item.quantity;
+    total += subtotal;
+    message += item.name + " × " + item.quantity + " = " + subtotal.toFixed(2) + " €\n";
+  });
+  message += "\n" +
+    (language === "es" ? "Nombre: " : "الاسم: ") + customerName + "\n" +
+    (language === "es" ? "Dirección: " : "العنوان: ") + customerAddress + "\n" +
+    (language === "es" ? "Zona: " : "المنطقة: ") + customerArea + "\n" +
+    (language === "es" ? "Tamaño preferido: " : "الحجم المطلوب: ") + sizeChoice + "\n\n" +
+    (language === "es" ? "Subtotal de productos: " : "مجموع المنتجات: ") + total.toFixed(2) + " €\n" +
+    (language === "es" ? "Coste de entrega: por confirmar.\n" : "تكلفة التوصيل: يتم تأكيدها لاحقاً.\n") +
+    (language === "es"
+      ? "Precio final pendiente de confirmación de tamaño y entrega.\n"
+      : "السعر النهائي بعد تأكيد الحجم والتوصيل.\n") +
+    (open
+      ? (language === "es" ? "\nPedido enviado durante el horario de atención." : "\nتم إرسال الطلب خلال ساعات العمل.")
+      : (language === "es" ? "\nPedido recibido fuera del horario. Pendiente de confirmación durante el horario laboral (09:00–18:00, hora de Madrid)." : "\nتم إرسال الطلب خارج ساعات العمل. بانتظار التأكيد خلال ساعات العمل (09:00–18:00 بتوقيت مدريد)."));
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
 }
 
 function sendReview() {
-const rating = document.getElementById("rating").value;
-const review = document.getElementById("reviewText").value.trim();
-
-if (!review) {
-alert(language === "es"
-? "Por favor, escribe tu opinión."
-: "يرجى كتابة تعليقك.");
-return;
-}
-
-const message = language === "es"
-? "Hola, quiero enviar mi opinión:\nValoración: " + rating + "/5\nComentario: " + review
-: "مرحباً، أريد إرسال تقييمي:\nالتقييم: " + rating + "/5\nالتعليق: " + review;
-
-window.open(
-"https://wa.me/" + whatsappNumber +
-"?text=" + encodeURIComponent(message),
-"_blank"
-);
+  const rating = document.getElementById("rating").value;
+  const review = document.getElementById("reviewText").value.trim();
+  if (!review) {
+    alert(language === "es" ? "Por favor, escribe tu opinión." : "يرجى كتابة تعليقك.");
+    return;
+  }
+  const message = language === "es"
+    ? "Hola, quiero enviar mi opinión:\nValoración: " + rating + "/5\nComentario: " + review
+    : "مرحباً، أريد إرسال تقييمي:\nالتقييم: " + rating + "/5\nالتعليق: " + review;
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
 }
 
 function openImage(src) {
-document.getElementById("largeImage").src = src;
-document.getElementById("imageViewer").style.display = "flex";
+  document.getElementById("largeImage").src = src;
+  document.getElementById("imageViewer").style.display = "flex";
 }
-
 function closeImage() {
-document.getElementById("imageViewer").style.display = "none";
-document.getElementById("largeImage").src = "";
+  document.getElementById("imageViewer").style.display = "none";
+  document.getElementById("largeImage").src = "";
 }
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") closeImage();
+});
+renderCart();
+updateStoreStatus();
+setInterval(updateStoreStatus, 60000);
 </script>
-
 </body>
 </html>
